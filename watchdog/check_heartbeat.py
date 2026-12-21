@@ -125,7 +125,7 @@ def main() -> int:
         print(json.dumps({"healthy": False, "reason": "status_file_missing", "path": str(status_path)}, indent=2))
         return 1
 
-    status_obj = json.loads(status_path.read_text(encoding="utf-8"))
+    status_obj = json.loads(status_path.read_text(encoding="utf-8-sig"))
     res = evaluate_heartbeat(status_obj, max_age_hours=args.max_age_hours)
     if not res["healthy"] and not args.no_send:
         res["alerts_dispatched"] = dispatch_alerts(res["message"])
