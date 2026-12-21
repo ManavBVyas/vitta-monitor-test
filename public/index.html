@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vitta Monitor — Independent Vault Health</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" id="health-dot"></span>
+      <strong>Vitta Monitor</strong>
+      <span class="tag">READ-ONLY · TEST VAULT</span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="health" class="active">Health</button>
+      <button data-tab="models">Models</button>
+      <button data-tab="ledger">Live Ledger</button>
+      <button data-tab="volatility">Volatility</button>
+      <button data-tab="drift">Drift</button>
+      <button data-tab="alerts">Alerts</button>
+      <button data-tab="integrity">Integrity</button>
+      <button data-tab="activity">Activity</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="stale-banner" class="banner hidden"></div>
+    <section id="content"></section>
+  </main>
+
+  <footer class="footer">
+    Independent read-only viewer — zero dependency on Vitta site, apps, or Firebase. Research &amp; engineering only; not financial advice.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

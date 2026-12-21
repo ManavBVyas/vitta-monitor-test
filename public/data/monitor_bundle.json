@@ -1,0 +1,3084 @@
+{
+  "status": {
+    "status": "ok",
+    "environment": "test",
+    "updated_at": "2026-12-21T09:50:20Z",
+    "last_heartbeat": {
+      "id": "hb_run_engine_20261221T094955Z",
+      "job": "engine_daily_shadow",
+      "status": "ok",
+      "ts": "2026-12-21T09:50:20Z"
+    },
+    "last_anchor": {
+      "method": "signed_git_tag_mirror",
+      "fallback_reason": "ots_cli_not_installed",
+      "mirror_repo": "D:\\Projects\\vitta-hash-mirror-test",
+      "mirror_commit": "14f7976461ec",
+      "tag": "anchor/2026-12-21",
+      "anchor_file": "anchors/2026-12-21.json",
+      "date_utc": "2026-12-21",
+      "chain_heads": {
+        "alerts": "0000000000000000000000000000000000000000000000000000000000000000",
+        "journal": "4f2bb157b74e2655af6135962416d44224532b7c132891ccd8950ec934126036",
+        "ledger": "bcec0e5ff9ece08bb64f996c51177e8990c2e787b8499e9213e13e86d2929ce6"
+      },
+      "status": "ok"
+    },
+    "chain_heads": {
+      "alerts": "0000000000000000000000000000000000000000000000000000000000000000",
+      "journal": "4f2bb157b74e2655af6135962416d44224532b7c132891ccd8950ec934126036",
+      "ledger": "bcec0e5ff9ece08bb64f996c51177e8990c2e787b8499e9213e13e86d2929ce6"
+    },
+    "health": {
+      "vault_integrity": "ok",
+      "daily_engine": "shadow_running"
+    }
+  },
+  "manifest": {
+    "manifest_version": "1.0.0",
+    "updated_at": "2026-12-21T10:15:13Z",
+    "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+    "schema_versions": [
+      "alert.v1",
+      "alert_followup.v1",
+      "calibration_update.v1",
+      "config_change.v1",
+      "correction.v1",
+      "data_snapshot.v1",
+      "drift_flag.v1",
+      "error.v1",
+      "gate_decision.v1",
+      "llm_call.v1",
+      "model_promotion.v1",
+      "model_rollback.v1",
+      "news_item.v1",
+      "prediction.v1",
+      "resolution.v1",
+      "run_heartbeat.v1",
+      "training_run.v1"
+    ],
+    "chain_heads": {
+      "alerts": "0000000000000000000000000000000000000000000000000000000000000000",
+      "journal": "4f2bb157b74e2655af6135962416d44224532b7c132891ccd8950ec934126036",
+      "ledger": "bcec0e5ff9ece08bb64f996c51177e8990c2e787b8499e9213e13e86d2929ce6"
+    },
+    "total_chained_records": 98,
+    "files": {
+      "journal/2026/12/2026-12-21.jsonl": {
+        "chain": "journal",
+        "records": 74,
+        "bytes": 73261,
+        "sha256": "9645cbb9e5c33e8d6e0eee478c114449f22ffdb7e5fc5cdfa15bda29ddd55db1"
+      },
+      "ledger/2026/12/2026-12-21.jsonl": {
+        "chain": "ledger",
+        "records": 24,
+        "bytes": 21704,
+        "sha256": "352e45284f4a1a803b8a4da6e85ca3c4159ea817259a0ca48059cfbd40dab0e9"
+      },
+      "config.json": {
+        "chain": null,
+        "records": 1,
+        "bytes": 2008,
+        "sha256": "106cf355d48dda1c7f0da63a0d5d8175edc155395a120e5e53810b39007c934c"
+      },
+      "models/registry.json": {
+        "chain": null,
+        "records": 1,
+        "bytes": 924,
+        "sha256": "6291943e0563a5f8556de9ef2847e43c14fdfa597852c09407433e840da0f931"
+      }
+    }
+  },
+  "registry": {
+    "registry_version": "1.0.0",
+    "updated_at": "2026-12-21T10:15:13Z",
+    "models": {
+      "vol-5d": {
+        "champion": "1.0.0",
+        "previous_champion": null,
+        "model_path": "models/vol-5d/1.0.0/model.bin",
+        "card_path": "models/vol-5d/1.0.0/card.json",
+        "model_sha256": "26035ba74564ae87283632ea84a630c51f401b60eedd434ce695464b531ef7f8",
+        "card_sha256": "74e32e50cff3186b1b97a03670720bdffe94ab67e30d01e9408bb533acbde97c",
+        "decision_id": "dec_vol-5d_1.0.0_20261221T101309Z",
+        "decision_path": "models/decisions/dec_vol-5d_1.0.0_20261221T101309Z.json",
+        "promoted_at": "2026-12-21T10:15:13Z",
+        "history": [
+          {
+            "action": "promote",
+            "from_version": null,
+            "to_version": "1.0.0",
+            "decision_id": "dec_vol-5d_1.0.0_20261221T101309Z",
+            "initial_baseline": true,
+            "ts": "2026-12-21T10:15:13Z"
+          }
+        ]
+      }
+    }
+  },
+  "config": {
+    "config_version": "1.0.0",
+    "environment": "test",
+    "created_at": "2026-12-21T09:42:00Z",
+    "assets": [
+      {
+        "symbol": "HDFCBANK.NS",
+        "market": "india",
+        "currency": "INR",
+        "benchmark": "^NSEI"
+      },
+      {
+        "symbol": "ICICIBANK.NS",
+        "market": "india",
+        "currency": "INR",
+        "benchmark": "^NSEI"
+      },
+      {
+        "symbol": "INFY.NS",
+        "market": "india",
+        "currency": "INR",
+        "benchmark": "^NSEI"
+      },
+      {
+        "symbol": "RELIANCE.NS",
+        "market": "india",
+        "currency": "INR",
+        "benchmark": "^NSEI"
+      },
+      {
+        "symbol": "TCS.NS",
+        "market": "india",
+        "currency": "INR",
+        "benchmark": "^NSEI"
+      },
+      {
+        "symbol": "AAPL",
+        "market": "us",
+        "currency": "USD",
+        "benchmark": "^GSPC"
+      },
+      {
+        "symbol": "AMZN",
+        "market": "us",
+        "currency": "USD",
+        "benchmark": "^GSPC"
+      },
+      {
+        "symbol": "GOOGL",
+        "market": "us",
+        "currency": "USD",
+        "benchmark": "^GSPC"
+      },
+      {
+        "symbol": "MSFT",
+        "market": "us",
+        "currency": "USD",
+        "benchmark": "^GSPC"
+      },
+      {
+        "symbol": "NVDA",
+        "market": "us",
+        "currency": "USD",
+        "benchmark": "^GSPC"
+      },
+      {
+        "symbol": "BTC-USD",
+        "market": "crypto",
+        "currency": "USD",
+        "benchmark": "BTC-USD"
+      },
+      {
+        "symbol": "ETH-USD",
+        "market": "crypto",
+        "currency": "USD",
+        "benchmark": "BTC-USD"
+      },
+      {
+        "symbol": "SOL-USD",
+        "market": "crypto",
+        "currency": "USD",
+        "benchmark": "BTC-USD"
+      },
+      {
+        "symbol": "BNB-USD",
+        "market": "crypto",
+        "currency": "USD",
+        "benchmark": "BTC-USD"
+      }
+    ],
+    "direction_policy": {
+      "default_signal": "HOLD",
+      "base_rate_window_days": 250,
+      "shrinkage_lambda_default": 0.09,
+      "buy_threshold": 0.6,
+      "sell_threshold": 0.4,
+      "require_lgb_xgb_agreement": true,
+      "min_resolved_for_live_accuracy": 100
+    },
+    "volatility_policy": {
+      "primary_horizon_days": 5,
+      "target_band_coverage": 0.8,
+      "initial_band_multiplier": 1.2816,
+      "adaptive_coverage_window_days": 250,
+      "coverage_alert_low": 0.75,
+      "coverage_alert_high": 0.85
+    },
+    "transaction_costs_bps": {
+      "india": 15.0,
+      "us": 5.0,
+      "crypto": 15.0
+    },
+    "schedule": {
+      "daily_engine_utc": "01:30",
+      "heartbeat_stale_hours": 26
+    }
+  },
+  "decisions": [
+    {
+      "decision_id": "dec_vol-5d_1.0.0_20261221T101309Z",
+      "decided_at": "2026-12-21T10:13:09Z",
+      "rules_version": "1.0.0",
+      "candidate": "vol-5d@1.0.0",
+      "lab_run_id": "run_vol-5d_20261221T101142Z",
+      "model_sha256": "26035ba74564ae87283632ea84a630c51f401b60eedd434ce695464b531ef7f8",
+      "holdout_start": "2026-09-22",
+      "metrics": {
+        "n_holdout": 910,
+        "model_mae": 0.158928,
+        "model_r2": 0.162238,
+        "ewma_94_mae": 0.193581,
+        "har_mae": 0.164947,
+        "boot_mae_diff_vs_ewma_94": {
+          "n_dates": 85,
+          "mean": -0.034653,
+          "ci": [
+            -0.046972,
+            -0.022506
+          ],
+          "excludes_zero": true
+        },
+        "boot_mae_diff_vs_har": {
+          "n_dates": 85,
+          "mean": -0.006019,
+          "ci": [
+            -0.012566,
+            0.000756
+          ],
+          "excludes_zero": false
+        },
+        "holdout_band_80_coverage_overall": 0.7747,
+        "holdout_band_80_coverage_by_market": {
+          "crypto": 0.7853,
+          "india": 0.7321,
+          "us": 0.8034
+        }
+      },
+      "decision": "REJECT",
+      "reasons": [
+        "did_not_beat_har_sig(mean=-0.006019, ci=[-0.012566, 0.000756])"
+      ]
+    }
+  ],
+  "daily_metrics": [
+    {
+      "date_utc": "2026-12-21",
+      "run_id": "run_engine_20261221T094955Z",
+      "snapshots_saved": 14,
+      "news_logged": 42,
+      "resolutions_new": 0,
+      "predictions_new": 0,
+      "errors": 0,
+      "duration_sec": 24.71,
+      "note": "Shadow mode \u2014 Lab champion models not yet promoted (Phases 3-4)."
+    }
+  ],
+  "journal": [
+    {
+      "asset": "BNB-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "4ac96237456994a0c3194c14eeaeaceca9a568f5eb5fd1ad5130d5121cbdcdc5",
+      "id": "news_e9cf97c33e647079",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "BNB-USD"
+        ],
+        "fetched_at": "2026-12-21T09:50:20Z",
+        "id": "e9cf97c33e647079",
+        "published_at": "2026-12-18T13:19:17Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Changpeng Zhao (CZ) Sends a Big BNB Signal After Buying the Bitcoin Dip - BeInCrypto",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9mMkp0ZThfZlZ5djZVYnF1VTNEUUNsUzY1Q2duVUhaZlhCYUtjY1p2TGdxblJCcG5YMnJob2xxVWhyM0dBcEFBTHRGbGRiQWxvZ3RmMVI5SGptR0lVNUNRall4TG1uQjduRk9oVFRfSW1RT2s?oc=5"
+      },
+      "prev_hash": "b90e6d2f1bf8f8aac431c79c0d8e9b50990463aa8eaa0dc0ef294dd9a32f32fb",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:20Z"
+    },
+    {
+      "asset": "BNB-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "fbf7afd9231613c0d555c90f12f4244dd987393f5f994c5417d43be15e2804fb",
+      "id": "news_64b79815ba5d5323",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "BNB-USD"
+        ],
+        "fetched_at": "2026-12-21T09:50:20Z",
+        "id": "64b79815ba5d5323",
+        "published_at": "2026-12-21T05:34:26Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Dogecoin bridge loses $5 million after attacker mints 2 septillion fake DOGE - CoinDesk",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQa05VZTJfSUtiUjkwVTBpV3d6cTU5MVdsajFLX2IzZnMxMHBraEtiS2thakhKaEhoam4zT0h5LXQxN0sxWUVoSjFRZ2l5Tk8xT1NnZlEwYVRiWWNhemNKeFRFZ3hiR3pQdG5ydzNEQVlZTnh0eG1DQ0R2UGZVbDZzWUpHQjE1VjhaM2VLMWFUTWdfd2NaRkJ4U1dyYl9yR1JmTUxvaE4wVWtwNkFSMkNLamxQaU5lMHdzV3Nr?oc=5"
+      },
+      "prev_hash": "4ac96237456994a0c3194c14eeaeaceca9a568f5eb5fd1ad5130d5121cbdcdc5",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:20Z"
+    },
+    {
+      "asset": "BNB-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "f5f32cdb809ed12178c34fe581064dfac90118541ee1aebe2ded3b19e8db9027",
+      "id": "news_e1b127884cd06917",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "BNB-USD"
+        ],
+        "fetched_at": "2026-12-21T09:50:20Z",
+        "id": "e1b127884cd06917",
+        "published_at": "2026-12-19T15:28:24Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "United States dollar - BNB (USD - BNB) price chart - Business Insider",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE01a29CUUZNdmdpZTF5MFdNaTNoaHJjZWtfYnBEMkZBNGp6RmF5eU1yUFVIejJxN3YwanBJMU03TklpZXR0Vl96RFFlMWxMTks0Z2kzaHdVcXBPaEd0ajFYY24tX2M?oc=5"
+      },
+      "prev_hash": "fbf7afd9231613c0d555c90f12f4244dd987393f5f994c5417d43be15e2804fb",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:20Z"
+    },
+    {
+      "asset": null,
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "4f2bb157b74e2655af6135962416d44224532b7c132891ccd8950ec934126036",
+      "id": "hb_run_engine_20261221T094955Z",
+      "market": null,
+      "model_version": null,
+      "payload": {
+        "duration_sec": 24.71,
+        "finished": "2026-12-21T09:50:20Z",
+        "job": "engine_daily_shadow",
+        "started": "2026-12-21T09:49:55Z",
+        "status": "ok",
+        "versions": {
+          "news": 42,
+          "predictions": 0,
+          "resolutions": 0,
+          "snapshots": 14
+        }
+      },
+      "prev_hash": "f5f32cdb809ed12178c34fe581064dfac90118541ee1aebe2ded3b19e8db9027",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "run_heartbeat.v1",
+      "ts": "2026-12-21T09:50:20Z"
+    },
+    {
+      "asset": "SOL-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "facc3431863cffcda7a1ed5c833d5ddb9ab2b766f331c28fa6af08a11166f555",
+      "id": "news_e91a049055c74d62",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "SOL-USD"
+        ],
+        "fetched_at": "2026-12-21T09:50:19Z",
+        "id": "e91a049055c74d62",
+        "published_at": "2026-12-21T09:18:10Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Bitcoin is again struggling to join the Wall Street recovery. Here's why - CoinDesk",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOLWJPT1BlSm9rNTFTd2hwOWdWQUtVcFY5QkpTaFVXb1N5Ry1CVHg3QWZ4eWVjME55SlNTdGtHbUhyQndtai1fWVN2SnVTcWlyVVlKeXhxdndyMERFS3E5NWlXZGZpTmtzYXFRX1JvZHNhTzVtRG1tMzlGall3cU9BRjVSVERabHNNZXBiSkJLTmxzdXIyaXdYQUk1N3dFdGlmSEd6Z3M1WXFQcXh1TTQxaWNGVkxYdw?oc=5"
+      },
+      "prev_hash": "b57ad2e69b5638f748de13202fe1c9cd8da288e5dd6c0c78d89dda0df202fe2a",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:19Z"
+    },
+    {
+      "asset": "SOL-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "b90e6d2f1bf8f8aac431c79c0d8e9b50990463aa8eaa0dc0ef294dd9a32f32fb",
+      "id": "news_ba9b1f43ff2bef88",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "SOL-USD"
+        ],
+        "fetched_at": "2026-12-21T09:50:19Z",
+        "id": "ba9b1f43ff2bef88",
+        "published_at": "2026-12-16T16:39:03Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Micro SOL Futures - CME Group",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9JSnh6cmltTVB1eGpLQVRmWDBERkhpU0NJVXJnSFdaTzVOUzFTRTFHS3ZFVGR2OG9WWHU0TlFleXN6aVNSQ1llZG9tZWhiNU9jdlE2TE5CNFJWSlBZSTR1el9kd2poMmNIMmpXNE1Ic0JnRFpjM3g2LQ?oc=5"
+      },
+      "prev_hash": "facc3431863cffcda7a1ed5c833d5ddb9ab2b766f331c28fa6af08a11166f555",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:19Z"
+    },
+    {
+      "asset": "ETH-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "ed410443cb5cf08fab488fc35b68276f54bc8994079a24079cb7fa3325b7ea5f",
+      "id": "news_2959aeafe80ddb2d",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "ETH-USD"
+        ],
+        "fetched_at": "2026-12-21T09:50:18Z",
+        "id": "2959aeafe80ddb2d",
+        "published_at": "2026-12-21T05:34:26Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Dogecoin bridge loses $5 million after attacker mints 2 septillion fake DOGE - CoinDesk",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQa05VZTJfSUtiUjkwVTBpV3d6cTU5MVdsajFLX2IzZnMxMHBraEtiS2thakhKaEhoam4zT0h5LXQxN0sxWUVoSjFRZ2l5Tk8xT1NnZlEwYVRiWWNhemNKeFRFZ3hiR3pQdG5ydzNEQVlZTnh0eG1DQ0R2UGZVbDZzWUpHQjE1VjhaM2VLMWFUTWdfd2NaRkJ4U1dyYl9yR1JmTUxvaE4wVWtwNkFSMkNLamxQaU5lMHdzV3Nr?oc=5"
+      },
+      "prev_hash": "92dae595f2e6c307517a0327fc353b2b9465bf50be3a47cefb4ce56615a1559f",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:18Z"
+    },
+    {
+      "asset": "ETH-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "517d5600ca85f8dcecabdee196c5810e6e1c1f3b8cdd342a54cd2754ac14091c",
+      "id": "news_c0ba6a673145ef4b",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "ETH-USD"
+        ],
+        "fetched_at": "2026-12-21T09:50:18Z",
+        "id": "c0ba6a673145ef4b",
+        "published_at": "2026-12-21T04:10:47Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Can Bitcoin, Ethereum, and XRP bulls defend key levels? - FXStreet",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNTUZfTWdyUzdGUFBrT0h6ZHgxOEVwVVQzZUJnczBVLVE0SUdtNk1sQ2pXTXhteHhuVXJUZUF6aFZRenVTalVBUWVkU09RZFpFdWlkbUJwS3hXbktYTHRnb2ZxRTZPNkdsYzZYc3dHNktDWHFTZFRkZ0doWXZFdGRIcWlabDJkRnlxdGhaWXdFRl93bHFHX25WbnIzMU9reF9XdHBLeDNzQ2FYRlRnYWxTa0hVTjJCUkMwbm05RXZBNG5KUnBSTjdyeUJUN0l6Zm1fQ3Y0T2Ffc08ydG8?oc=5"
+      },
+      "prev_hash": "ed410443cb5cf08fab488fc35b68276f54bc8994079a24079cb7fa3325b7ea5f",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:18Z"
+    },
+    {
+      "asset": "ETH-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "73788fbb67924165f36ed5233a53c345cbfd0863de9ca77872d7325668a6e724",
+      "id": "news_3412e553cf0dc7ac",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "ETH-USD"
+        ],
+        "fetched_at": "2026-12-21T09:50:18Z",
+        "id": "3412e553cf0dc7ac",
+        "published_at": "2026-12-21T02:47:46Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Ethereum wallet moves 100,000 ETH after more than six years dormant - Crypto Briefing",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE0yeEJrbFpTN3JzY0djNGZ6Mzd0RVdNa0F6N2hVXzN1X2t3VFVSTkZ5RlNVS2tWNnVpNUdYdGx6VnNxblFBSDBGcWRmR29scEhMcnhFazBiS0ZnOFgxTlFhdU1WX0FGeWpxb2J4TGgxWDcxOWhMNGlF?oc=5"
+      },
+      "prev_hash": "517d5600ca85f8dcecabdee196c5810e6e1c1f3b8cdd342a54cd2754ac14091c",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:18Z"
+    },
+    {
+      "asset": "SOL-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "b57ad2e69b5638f748de13202fe1c9cd8da288e5dd6c0c78d89dda0df202fe2a",
+      "id": "news_58fa19995f31e1a1",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "SOL-USD"
+        ],
+        "fetched_at": "2026-12-21T09:50:18Z",
+        "id": "58fa19995f31e1a1",
+        "published_at": "2026-12-21T02:07:45Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "SOL price on Dec 20, 2026 at 10pm EST Crypto Prediction Market - Robinhood",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNmprTW9RUUNSdjhod2c5RnkyaUNmbjlwby0xeG5Sb2V0c1ppZ01jWG1XdC1GSVduOVczeUF3dGc2TGJrb3dlX0ZZRjNaTmpEVzd0ZG1EaW1tYWlqbXR6RTRQYUN5dFpTNFFiendiLVdfM1BqNVlOMmpweWJXNTRrZDlwOU5HTmc0elBIaGlIV3E1d1VwY1FmODgyZkZDaHhGZ3JqME5oTTlybUlYUGJr?oc=5"
+      },
+      "prev_hash": "73788fbb67924165f36ed5233a53c345cbfd0863de9ca77872d7325668a6e724",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:18Z"
+    },
+    {
+      "asset": "BTC-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "376caa71ba6116d496575235808566ea586a2608f974ce45f86e2775aa3cde94",
+      "id": "news_fd770754471c2d79",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "BTC-USD"
+        ],
+        "fetched_at": "2026-12-21T09:50:17Z",
+        "id": "fd770754471c2d79",
+        "published_at": "2026-12-21T01:28:00Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Adam Back sparks speculation with comment about Satoshi moving bitcoin - CoinDesk",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMTJJaXdOeXlIQ3hVOGxnSnFNQkQ2VW9NS3ZCMTh5RzlmbVdzWHhYUzV2WTlFVUtWLTRLQ1VrUVlzQ3VBZTRVcWtyalh6TTNwMktUTW1zZGxBX0JjZmJMWnVpOVpGdUpfWEtMNTRtc0ZQdS1oZ2JvYXJrbkd3bFo0bzFNTkpsU04zbW9yRUY4UFpYYVZHWTYyS3lsSVN6VENtSmduRTFHTFU5M2NGWjBEcW8zZXZIRmt5eGxB?oc=5"
+      },
+      "prev_hash": "898dea183ec1a22bb6cd5d042718af1de4e742cdea623eacb899db5b828a1df3",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:17Z"
+    },
+    {
+      "asset": "BTC-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "cb2d1b35d9450d9bd3f2fdf0f1934eef88f43c451f88d21483aacb924f9f096a",
+      "id": "news_57d250de855caef2",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "BTC-USD"
+        ],
+        "fetched_at": "2026-12-21T09:50:17Z",
+        "id": "57d250de855caef2",
+        "published_at": "2026-12-19T21:30:02Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "\u2018Just in Case I\u2019m Wrong\u2019: Billionaire Mark Cuban Calls Crypto \u2018the Most Disappointing\u2019 Tech but Still Owns Millions as Bitcoin Crashed Below $50,000 - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSk1ZNDRQT1NPcTJYS2xoY2RkMkVVaE5Ua2s0dUE1UlFhUFRxejhpbThlUGFvSkdOSE1TYmVqb3BlQU50dV9fS2dtZzlHTElQbUFYUElGdDNhbUZCRFlTTkZzR3llQ3JkWlFXN2V5bjBleV8tVF9rN1pvelJxVFFMZ3lqUjFncl9OREhvR1JKTnhhWDJJUVB5TmtB?oc=5"
+      },
+      "prev_hash": "376caa71ba6116d496575235808566ea586a2608f974ce45f86e2775aa3cde94",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:17Z"
+    },
+    {
+      "asset": "BTC-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "92dae595f2e6c307517a0327fc353b2b9465bf50be3a47cefb4ce56615a1559f",
+      "id": "news_67c612dba51b04c7",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "BTC-USD"
+        ],
+        "fetched_at": "2026-12-21T09:50:17Z",
+        "id": "67c612dba51b04c7",
+        "published_at": "2026-12-20T10:00:02Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Got $500? 1 Cryptocurrency to Buy Hand Over Fist in 2027. - The Motley Fool",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPczlHRWRxbDg1ODV2QWJIUHZuNnBPSENsd2NPWkM0SGdGcUVldDhjYkNuVnBoUEhfMERqeDVIREd4b0ttNEdxdHZNVkhaTmhYeFQ3dkRCaGd1RGo2ZVhKOHBoQ3AwU2Y4a1QxMkg2QU9PWHgtU3hIdDltcXJIY2pJc1J4RFVFWF96a2thY09mRU90WTkyaGl3a2ZrSXpicHc3eHc?oc=5"
+      },
+      "prev_hash": "cb2d1b35d9450d9bd3f2fdf0f1934eef88f43c451f88d21483aacb924f9f096a",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:17Z"
+    },
+    {
+      "asset": "NVDA",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "a6dd81ca9079f9888eec21f245bbe022e19054e18c461089992acabda6f5d01b",
+      "id": "news_ef3b7bb5133a71fd",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "NVDA"
+        ],
+        "fetched_at": "2026-12-21T09:50:16Z",
+        "id": "ef3b7bb5133a71fd",
+        "published_at": "2026-12-21T00:49:00Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Nvidia Stock Is on Track to Do Something It Has Never Done in Its 27-Year History. - The Motley Fool",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQY09nT2JwU3B5QU1iU0FyOVlJdExzUkNMM1hUZ09ibnNsZGtNbkpDbnFodTRZaVNWWXQ3VjUtSkFHNnVBZUpObE9EMmtnYkFpLWZwbl82LS0tYm1ZTlcxWHJ3N2pOQkRRcmlXeXBBZUhkM0RIMVJXSWVfWERyMW9fZFR3NVJDeXZTS2xaTnotZWFrQVhaUG5pcjk3NmNSMFR2WF9hVnpsdGhBeWZuOWhaOFVtYVZXOVFsMWdfaFVreGZYUQ?oc=5"
+      },
+      "prev_hash": "a8683b36b5672199a5848bb58a7f3c8f27bee8789389520c4922cca6e9ae024f",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:16Z"
+    },
+    {
+      "asset": "NVDA",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "ff0548834aa97e7685e0dca746c2da99166966df1eeaa56aef32defa9f2a5944",
+      "id": "news_dbc83b92524b1b20",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "NVDA"
+        ],
+        "fetched_at": "2026-12-21T09:50:16Z",
+        "id": "dbc83b92524b1b20",
+        "published_at": "2026-12-19T23:47:00Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Wells Fargo resets Nvidia stock price target - TheStreet",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNRnNoQ1dYeFA4bzRuVkFoMTdtb0l3eTJJSVJQSzV3R0VxVzNzTmhkNi03VE41WFJLLVplWi1UbHpNTFZLYkxSZFlPeTFhd28wdThpTWdtZTFSTUtoczFyY2s3Nk5UTzlUNDlxeVYyUGEyOUVVaW41U1ExRUktbDFfTnJfV2VsbEFGbnpiVDg4TFc?oc=5"
+      },
+      "prev_hash": "a6dd81ca9079f9888eec21f245bbe022e19054e18c461089992acabda6f5d01b",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:16Z"
+    },
+    {
+      "asset": "NVDA",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "898dea183ec1a22bb6cd5d042718af1de4e742cdea623eacb899db5b828a1df3",
+      "id": "news_091bbe92501e7c49",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "NVDA"
+        ],
+        "fetched_at": "2026-12-21T09:50:16Z",
+        "id": "091bbe92501e7c49",
+        "published_at": "2026-12-21T09:02:01Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Could Nvidia Stock Double By the End of 2027? Here\u2019s My Honest Take. - The Motley Fool",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQd0ZBaGdPbGRvTFMyZFpDeEhWSjNnOXh2TXdYLWlWRm5ieU9IY3hYeTBJRzNxV2t0V1dJU0w0YTkyaWY5VzNPUUFmNkctak1QS0MwOXNXU2pSOGthNHA5NUtzdG9hZXMyc0ZxYjJadUlrZzQwOWJZUm5sS3FjMU9OdzQ3bnUtdUJOZm4zWTR6MTIzQlN4ZTdEeTVPNjZVcWhMaTI3bjFVNGVOOUtGRmc?oc=5"
+      },
+      "prev_hash": "ff0548834aa97e7685e0dca746c2da99166966df1eeaa56aef32defa9f2a5944",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:16Z"
+    },
+    {
+      "asset": "MSFT",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "e88e657ffb952fad8938906b1eb726bdb797c5bea3dfba155b7dbdeb22f43d48",
+      "id": "news_51931a6a6d2a42be",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "MSFT"
+        ],
+        "fetched_at": "2026-12-21T09:50:15Z",
+        "id": "51931a6a6d2a42be",
+        "published_at": "2026-12-19T20:17:00Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Satya Nadella Sold Half His Microsoft Stock for $285 Million in 2021, Weeks Before Washington\u2019s 7% Capital Gains Tax. A 66-Year-Old With 2,500 Shares Can Sell Half and Owe the State $0 - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOS1lqSGRRM3Nuck13amZld05WejFrSjYxMXQ4RWJSU19PakQ0WmR2WFFSU2hIN2tWdXIwbDBlMVFld1pnNEJ5UlY5YVhZOE9Wd01JYmxWWWtxZGI3M3NrVVhRSDh6UnU5YjlrVTh0UGZRcnhQYUZtWWJERERfS0Y3ck1wWExNTzZqQU9fLW8zTVRzOW1DcE5DOEthZTdMX00?oc=5"
+      },
+      "prev_hash": "7bc7f14cb7a10450fe13a5f807a9c0d4d06f753b8d8513dc70ff246df4b9cbc6",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:15Z"
+    },
+    {
+      "asset": "MSFT",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "abda18eaf6dff89a50770e82b57697f2e087962347c25559745293c2d3da6c47",
+      "id": "news_0437f4f0078fe89e",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "MSFT"
+        ],
+        "fetched_at": "2026-12-21T09:50:15Z",
+        "id": "0437f4f0078fe89e",
+        "published_at": "2026-12-19T01:02:00Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "US Stock Indices End Week Higher Amid Rebound In AI Trade\u2014 ANT, BB, MSFT, NKE In Focus - TradingView",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQSzZ4Szkzdm45Mzd3WTRYV25PaFRCbHEzLXRYc0dUaUE0YWtlVzV6ZF8xMURqTUprTWhKX1JBZmRkaVRYNUZuTFNjaUpsWGFnMnd4b1E0RnpYZ1BOS1hSclRUVExzeElJYmh0LVJYS3pIMmpwSlJ5SDV1UGFka0dhbTJXNXRZaVJYUXdQV0gyLWNHWFU1NkgzcTFNZEQ4ck5EaFRidERIZEQ1aEdfSlRISTZHcExtN19aN0xtS0Vtbk8tbHZNbHlkdS05Ukx5Uktsejl3N1A3a3RhREk?oc=5"
+      },
+      "prev_hash": "e88e657ffb952fad8938906b1eb726bdb797c5bea3dfba155b7dbdeb22f43d48",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:15Z"
+    },
+    {
+      "asset": "MSFT",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "a8683b36b5672199a5848bb58a7f3c8f27bee8789389520c4922cca6e9ae024f",
+      "id": "news_4b2d299c674250c7",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "MSFT"
+        ],
+        "fetched_at": "2026-12-21T09:50:15Z",
+        "id": "4b2d299c674250c7",
+        "published_at": "2026-12-18T17:11:50Z",
+        "score": 1.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Buy Microsoft Stock (MSFT) for Long-Term Growth, Says Citigroup - TipRanks",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNRVRtYmltWWI2SzA1X2JkeFNvRERmc0pwVnoxdUFXVnBOakFhZzBPU1BLZGV0VEdxRVRZcmlmX2ZrdUkta3BRSGpPZVFkN2RocVBJOTRsekpFUjNVMWwzRU1zeWJIUEdfeUVjVG9VSThJVTYzR3EwcEJmZk5IODRxem5aV3FZd0NYWWhlRi1PYk1ZVjRj?oc=5"
+      },
+      "prev_hash": "abda18eaf6dff89a50770e82b57697f2e087962347c25559745293c2d3da6c47",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:15Z"
+    },
+    {
+      "asset": "GOOGL",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "13abc5ddde95e5b4a2cc10e4bdd465945855ec5135988ba8a46db80fb4f641c3",
+      "id": "news_b196e97741aa7051",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "GOOGL"
+        ],
+        "fetched_at": "2026-12-21T09:50:13Z",
+        "id": "b196e97741aa7051",
+        "published_at": "2026-12-20T15:38:30Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Amazon and Google Now Own About $575 Billion of Anthropic Stock - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbndSS1hlcGc2a3hxQzc3cy1HQzRiQzFQODhJanltNkJRVlJnYjAtT3dDVkFnT0NfdWtVQ2tZZm1yZER6aFMySnV2dWtPOVNpRXlJemJzbjYzTHpiamhfRG5vdDdHQnBoRU5rRk9jT0dfQjR6d2FCNk1pSEIwNXdKVGpIS3hIZjVzM1d5MXZYMFYwaEd3?oc=5"
+      },
+      "prev_hash": "89a36193a078be1847dc156251fd53932949e5c931bba0b4c46861592cf9e9c2",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:13Z"
+    },
+    {
+      "asset": "GOOGL",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "c61b29df62acbf70032d87406304f5f59f44d7eecea365def626c4809b45aea4",
+      "id": "news_aa670bfa7c22b7f1",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "GOOGL"
+        ],
+        "fetched_at": "2026-12-21T09:50:13Z",
+        "id": "aa670bfa7c22b7f1",
+        "published_at": "2026-12-19T12:47:00Z",
+        "score": 1.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Alphabet Stock Is 30% Off Its High Near Its Cheapest P/E in a Decade. Buy the Dip? - 24/7 Wall St.",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQSkpEWnlLN3hHNk40V1cyakg3dC16MENwQUxzZ2FjSEZMZko5VHZJVjFCSF95cl9Ed3l0YmFNZGtUdy1CbVNkTktOWDhYdmVFM2RaczFFMU45QUY5MWVlT3UwMlR6SWZZSXh1dFUxdDZvOHhKQVpqQzZyMXZXbnJKMXVQVndNUDlXMHpheExaN0RsVnl4Qk9VUFRyYXFEWmk4eG1SQXN5UnRnLXBWNUZSbE1ad3YwYS1KOXR5aV9qOFA?oc=5"
+      },
+      "prev_hash": "13abc5ddde95e5b4a2cc10e4bdd465945855ec5135988ba8a46db80fb4f641c3",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:13Z"
+    },
+    {
+      "asset": "GOOGL",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "7bc7f14cb7a10450fe13a5f807a9c0d4d06f753b8d8513dc70ff246df4b9cbc6",
+      "id": "news_af227af3e1d5cfa9",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "GOOGL"
+        ],
+        "fetched_at": "2026-12-21T09:50:13Z",
+        "id": "af227af3e1d5cfa9",
+        "published_at": "2026-12-18T16:10:58Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Alphabet Stock: What Is Behind Thursday\u2019s Move? - Trefis",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQQzBLQVJyYmFQc3FaX2FscW5YbzBMaTNTSWwxMHh3MXIxZWE5cVgybWEwWDBERS1QNVpqczhtUHA2UjNVbGZUQTR3RXNpc1JmVE1vTEk3QmIzSHY3OGVaampDV05XaFd2azhrOHlLeUR3SHVGd2RmZGFMalltWkdDcksyVFRzTDRNRWNweWlhMWlibVhDbk1TQlVKZ2ppY2FxbVJxbXJhRFhFaTg?oc=5"
+      },
+      "prev_hash": "c61b29df62acbf70032d87406304f5f59f44d7eecea365def626c4809b45aea4",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:13Z"
+    },
+    {
+      "asset": "AMZN",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "cf51208d2eee1b96dc65c5eb93102a4bba84f9c9e94fa8a9935be0b626ee98ab",
+      "id": "news_c5e09127bb79d0dc",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "AMZN"
+        ],
+        "fetched_at": "2026-12-21T09:50:12Z",
+        "id": "c5e09127bb79d0dc",
+        "published_at": "2026-12-20T15:38:30Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Amazon and Google Now Own About $575 Billion of Anthropic Stock - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbndSS1hlcGc2a3hxQzc3cy1HQzRiQzFQODhJanltNkJRVlJnYjAtT3dDVkFnT0NfdWtVQ2tZZm1yZER6aFMySnV2dWtPOVNpRXlJemJzbjYzTHpiamhfRG5vdDdHQnBoRU5rRk9jT0dfQjR6d2FCNk1pSEIwNXdKVGpIS3hIZjVzM1d5MXZYMFYwaEd3?oc=5"
+      },
+      "prev_hash": "8a9b00aed28af097cde09c1800144ca5221c5728716c4d3942b5c895db14cbf9",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:12Z"
+    },
+    {
+      "asset": "AMZN",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "c3f5f822668ac1f008b8e0169e3487248e3cddb78e37e581a604491b537f8e20",
+      "id": "news_969fbb1b204d74fd",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "AMZN"
+        ],
+        "fetched_at": "2026-12-21T09:50:12Z",
+        "id": "969fbb1b204d74fd",
+        "published_at": "2026-12-20T14:35:00Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Amazon: Getting Ready To Steal Nvidia's Thunder (AMZN) - Seeking Alpha",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPNU92SlhmZ0ZpeExPQXJGaTNyclNGQXdRTDZaX2NPMEx2b1VlMGJRcW4yY1lYUUlZbnZ5bG9udUF3RF9Pa3ByeWxRUHpwQUo0TUZsRVZ0RzU3eEdWMzJ0eU5za2IxMUs5OUpWc1VkNmlLVVNyeFlHMVc1MVRQZU96VGtpS2taZzBLa3lvYTh3cw?oc=5"
+      },
+      "prev_hash": "cf51208d2eee1b96dc65c5eb93102a4bba84f9c9e94fa8a9935be0b626ee98ab",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:12Z"
+    },
+    {
+      "asset": "AMZN",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "89a36193a078be1847dc156251fd53932949e5c931bba0b4c46861592cf9e9c2",
+      "id": "news_c040fd4d629eaccd",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "AMZN"
+        ],
+        "fetched_at": "2026-12-21T09:50:12Z",
+        "id": "c040fd4d629eaccd",
+        "published_at": "2026-12-18T18:13:06Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Amazon Stock (AMZN) Climbs Amid Sprout Home Robot Beginning to Take Root with Developers - TipRanks",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWHJRZVVMemdmQUNVMEd6WTNlYkxSeTktQ0w5OEZhNXB1WW8zalRJWTFLVmVfRGNYaE1zRGVMajZsMGtzRTJtVXFoekFSQWF0Z0ZGZEtIYl8xSDhBSWlBRDVwaVc2UVlycElDQngxZGItaVREMXpVOTBoeWpDOUx5LXlRMnFXTXBsSW1VbWRkNkNOeWpTUUhVUUZNTGRZSmpKbTIyS1A3ZDU1Nk55d1pibQ?oc=5"
+      },
+      "prev_hash": "c3f5f822668ac1f008b8e0169e3487248e3cddb78e37e581a604491b537f8e20",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:12Z"
+    },
+    {
+      "asset": "AAPL",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "7351e745af608d3de4dffc807428d7b71000e59dee807d267290fb334d86f18e",
+      "id": "news_982b37a5439a8bee",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "AAPL"
+        ],
+        "fetched_at": "2026-12-21T09:50:11Z",
+        "id": "982b37a5439a8bee",
+        "published_at": "2026-12-21T08:41:01Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Apple Stock in 10 Years: Here's the Price I Think It Reaches - The Motley Fool",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPd0J1V0NRTzRpUjhSY0wxZ3phekQtSU1nQXZqaW44TUttOWI1RlBlSEVsbXd6WlBRNTBLVG9sWi1sZm1Ua3VNem5ObG9wY3JWRnBWZTY1dlA2MFdZNHB0eWhzbGJwUldPdy1SS1c5NDF2cmFtdnlCcHo2bHpleVpVOEUxUFhTYzdmMkZhT0liMkNlcEE5OWNlYUkzczB1QnI0a2QzVw?oc=5"
+      },
+      "prev_hash": "bead9e409381cafd4acb98d3b5b45e532ce5a306b09b8d499326329bf332fb48",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:11Z"
+    },
+    {
+      "asset": "AAPL",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "7c2ce1a87e2cb4e71fd7a46c4ffec041738d05feeced1a82f97914e270df661d",
+      "id": "news_1c555394d096b9a3",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "AAPL"
+        ],
+        "fetched_at": "2026-12-21T09:50:11Z",
+        "id": "1c555394d096b9a3",
+        "published_at": "2026-12-17T11:57:26Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Apple stock could be in serious trouble in 2027 as these risks loom - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTXRoV0d4QTV3OXdtRXJxdUV6RHhqSk5qUDd1UU04ZkhiXy1YUHNpTng3S0VEeFotRm5Zdnp3ZW56WWJNaU1Yb3B6b1VPVlNTMGkyOTM2YUwyalgzNkphQ1cwQWVMdXhzU2UyTnZNUGVHTll2Nk9aTzZ6aDFRUzh5aEVSYmJkUS16dVBlY0NiR3gtMnFDWlktM1ZBcUxFREdjRVN1YjdwRkU3ak5YZnhZM3lzVHdTajhpSXBQb0tRU013dw?oc=5"
+      },
+      "prev_hash": "7351e745af608d3de4dffc807428d7b71000e59dee807d267290fb334d86f18e",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:11Z"
+    },
+    {
+      "asset": "AAPL",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "8a9b00aed28af097cde09c1800144ca5221c5728716c4d3942b5c895db14cbf9",
+      "id": "news_a3a18148437554b7",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "AAPL"
+        ],
+        "fetched_at": "2026-12-21T09:50:11Z",
+        "id": "a3a18148437554b7",
+        "published_at": "2026-12-17T13:15:00Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Prediction: Apple Stock Will Be Worth This Much by the End of 2027 - Nasdaq",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOTkhaVGRzcEF4NnV4a0hKenI2RDNPUVdJZmNxMHRIWjJTSlBzUlIxS1RpYUV5bnJOQmI2TWcyZ2V1T0padi1mZGFpM3ZjUEpEbnRNUmpIVjdobDhzYWlmOFNRSS1SVkFiWmVXeGlPdVRfNlNJMHBDcjlpNVJlamNUd1l3dHlkQ3l5b1lUSQ?oc=5"
+      },
+      "prev_hash": "7c2ce1a87e2cb4e71fd7a46c4ffec041738d05feeced1a82f97914e270df661d",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:11Z"
+    },
+    {
+      "asset": "TCS.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "5a583066b9923ad80f709f66e3a328d0ece10e895422e252f0a2f136c7a785f2",
+      "id": "news_9e6eb2591aac2dd6",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "TCS.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:10Z",
+        "id": "9e6eb2591aac2dd6",
+        "published_at": "2026-12-17T12:16:42Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "TCS (NSEI:TCS) Stock May Look Reasonable As Earnings Hold Up - Webull",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9zVEtkNVVGZEtLX2hCaUI1bElHR2RvZzN3YXRpc0twbmZWeHhOb1dlVHhwUGlJcjJKeFM2cXhGZXpIVmFCdzBoZWIySEdncXVYRlBPMDdiUVY?oc=5"
+      },
+      "prev_hash": "382c989b4a789ccfdc44ff4aa87155a501cbcf07ae6fa79d4d9d62b425ece616",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:10Z"
+    },
+    {
+      "asset": "TCS.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "68bb884df503d14377e1960eeaa615982ce663e707209eafc3a51f4e8f6c5d49",
+      "id": "news_bee10011d799e041",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "TCS.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:10Z",
+        "id": "bee10011d799e041",
+        "published_at": "2026-12-11T12:11:22Z",
+        "score": 1.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Tecsys (TSX:TCS) Stock Fair Value Rises After Analysts Lift Targets On Strong Outlook - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZmV5eFFPU0FBNGpVVXY2eDVUZW9NRlRMaEswTTIyaGVPdTQ2a2M3SzZfVktoeTlVQmwtMjhZNm5HX3hWNXlNck4xSGxSeUM3eFJuUW02TGZjUVRmLWlOSWt2QU1DX1lzWHFYbl9ScDB5QlVoT29fLUluMG5NNWUtSzlQM2JKVXd1TkFYZW8tdHMwN04t?oc=5"
+      },
+      "prev_hash": "5a583066b9923ad80f709f66e3a328d0ece10e895422e252f0a2f136c7a785f2",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:10Z"
+    },
+    {
+      "asset": "TCS.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "bead9e409381cafd4acb98d3b5b45e532ce5a306b09b8d499326329bf332fb48",
+      "id": "news_8d35ebf466bf6400",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "TCS.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:10Z",
+        "id": "8d35ebf466bf6400",
+        "published_at": "2026-12-17T04:12:01Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Infosys, TCS, LTM shares: Why are IT stocks falling? 3 reasons behind Nifty IT's 8% sell-off in 6 sessions; Explained - Livemint",
+        "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNMUlVS1o0THN2ekp2Y0YyeGhxQ0w4eHl2di15LTJja2duUG1KaV9oX3V0bzJQakVGeDlpcDd1TjlHc3NpU0c5cVE4NGZNX2I0dzF1aE1TNzMyVUhiMXJWa0RRSkh1WU5sU1diV1Q2bjdQYnh6S3BMMEEzOEZQeVFUQTE5cURDamlVbWZkbjQwdEpBZ2tNOEZyZ3A3RFBiYXZFS0hCb25fd2JycHZDb0tKakh3eWxwVkVaZjY1SnBPVzJwU2ZDclVzcXBlTzJRTWRVelp3bHowem5wSXc1dW5yaW02a0tkbTdkMnVaUjF3QjNIYmpWcTJjd0xzenkxcE5XdExMekhfd2FLeUFI0gGSAkFVX3lxTE5uQldYcVFnbVpEa0t2RzFRVFB6UEQ5Q0RwWWRIdGJqRkZlbFJERmVuY2RDTHBOQl92bF9FUW9ib2N0c3Jic1owdklLX0l5R3pnYmZ2NDVjYkxRalFZVTctYzhxWmZaaDQ5cFFZR3A3cmh3cUJwM0J3TnBpUTN5N3kyNHBOOW85dXdiV2hoZDF6djUycFVvdjN0SFZndm5kRlZXRUZibGdPZW5pSzVRdndhcTgxNlVJYzR4b1I5YTlHQTVOMGFJaFN3aVhHV0tjM3dSYzBlcE1QalppZ3lhd0lBRkd5Vm5YZWplRjdBWmdsV1hLeUZpTV9KMWFCcEJ0Z0xUT3lfcEJyZDlZQkNCQmdkMnc?oc=5"
+      },
+      "prev_hash": "68bb884df503d14377e1960eeaa615982ce663e707209eafc3a51f4e8f6c5d49",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:10Z"
+    },
+    {
+      "asset": "RELIANCE.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "dc13dec15279dfa4d631213cd1e13acd20df7cdb7af631317e100fa19ef13205",
+      "id": "news_a44976baefd09c11",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "RELIANCE.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:09Z",
+        "id": "a44976baefd09c11",
+        "published_at": "2026-12-15T23:19:48Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Reliance (RS) Stock Looks About Right After Its 164% Five Year Run - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTkR5bzJaT2NDMm8zdld5ZGxpMVJ4anlIZzhSem5vVzZpc25UVUR5T09oV1FhT2lEOWx3eEkyaE56QVBFMXVqYjhodFg0QS1ENV8zQTN3R0ZZS1R0by1fc2xVemtDaTdSY3NORmJfNWZFZWYzRmVUWlNJTmFUTDdZREFVS2lNT2VySEFmUHBGNU9aQkVWR3NN?oc=5"
+      },
+      "prev_hash": "a4301d3c0832cf94f983b1b767bc509906a180b56d5acd413dd7dcc6cb920dda",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:09Z"
+    },
+    {
+      "asset": "RELIANCE.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "5eb2435a3b1cfe34ff29ca73ae620d870a845269b4052d4f0095954f5d1e58cf",
+      "id": "news_590b4d8fce82d861",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "RELIANCE.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:09Z",
+        "id": "590b4d8fce82d861",
+        "published_at": "2026-12-19T00:45:06Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Reliance, Inc. (RS) Stock Price and Data - Business Insider",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9sTEduMWU5RzVOZm9sMkR1WHJlWk4ycFNOZmlHOHEtY2EzY2dEVk5kV0JqVlp0dFF5RE1DcjNkQ1llcFNyai11RHl0WlhHaWdCeWFsLU9DenhIc1lGakZNQ0pUYXhRUQ?oc=5"
+      },
+      "prev_hash": "dc13dec15279dfa4d631213cd1e13acd20df7cdb7af631317e100fa19ef13205",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:09Z"
+    },
+    {
+      "asset": "RELIANCE.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "382c989b4a789ccfdc44ff4aa87155a501cbcf07ae6fa79d4d9d62b425ece616",
+      "id": "news_5a3d3e50387a2387",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "RELIANCE.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:09Z",
+        "id": "5a3d3e50387a2387",
+        "published_at": "2026-12-15T11:01:42Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "What If You Had Bought Reliance Stock Five Years Ago? - Trefis",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQW9lQTk2QVg4U1l5NzBfSDlWcVB2dWhuQjVDTFhXQWFSREJVRUNlV0dITW1xWmxha0FQTElLRU5GV3NsNUZ0Z1E3ZmZPRnpILWVGM29DYlo4cXBsM3c2QlRaeWppaE5KUXctVEV3dm42ZTBzNjU4dU5HSnFhMXFqTktWNXFTUklMZF94RDhBU215QXJxa0l5Ui1BMUJtRVZNNk9vZzJJYmZ4QXJRMTYyUg?oc=5"
+      },
+      "prev_hash": "5eb2435a3b1cfe34ff29ca73ae620d870a845269b4052d4f0095954f5d1e58cf",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:09Z"
+    },
+    {
+      "asset": "INFY.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "47aea481894be5f768c52853ad7e15231f970e0512201e5ad9fdd77f84af96a6",
+      "id": "news_f6079fb76d4ab936",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "INFY.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:08Z",
+        "id": "f6079fb76d4ab936",
+        "published_at": "2026-12-18T11:12:19Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Infosys Limited (INFY) Stock Forecasts - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQk9pbUtxNUo4T2s2X1JTaXNRUUpwNjVKXzJIeVh4Q3dpb19aY1RPSENNSUJScmRNSnZRVDRWNWdMYWFtWFlVeFJRWFZwZVJYcFBLTnNNbXBsUDdtenR4NTh5ZVVKUXBLZWdScVJoOUJXaHRpQjM0WkpOS19TNHFaTTBUM2t0QlpaekxQSQ?oc=5"
+      },
+      "prev_hash": "59c97c225013c34fd8876ce1898f55e450e085beb683d2c3bb5d1a20f76e4140",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:08Z"
+    },
+    {
+      "asset": "INFY.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "62c43f0942ac4d3c561c9a532ab37974135f3bf9d7d9e02ed7980d1d6631d101",
+      "id": "news_cddcb73e3aca487d",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "INFY.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:08Z",
+        "id": "cddcb73e3aca487d",
+        "published_at": "2026-12-16T21:14:00Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "INFY Makes Notable Cross Below Critical Moving Average - Nasdaq",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPeHo5RE1yTzBTZFJ5WDMwOWNGbXZ0YTA3eGxQQUlCTXdpakxOdl9UVnkyN3JUOExGRS1FdEdLSkpnMExtTHRvbmFWcVpWOFFBaVJsVC1xMFdmTzdLYS1fLVlkNGY5MVdnTF9ST3Z0QW5VdTJIVkZ5N1VibXYzQllaVDg5dGNhcXc0OEJnSFlUTQ?oc=5"
+      },
+      "prev_hash": "47aea481894be5f768c52853ad7e15231f970e0512201e5ad9fdd77f84af96a6",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:08Z"
+    },
+    {
+      "asset": "INFY.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "a4301d3c0832cf94f983b1b767bc509906a180b56d5acd413dd7dcc6cb920dda",
+      "id": "news_9ec895587b1f7813",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "INFY.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:08Z",
+        "id": "9ec895587b1f7813",
+        "published_at": "2026-12-16T18:47:21Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Is Infosys (NSEI:INFY) Undervalued, Or Is AI Demand Already Priced In? - Webull",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1yOVZnQS1RSTJieVF6MzJIZDREWWFNV21rR2RXU0E1djhsdTJsU3pNbGRFX2MwQ2tyY2pDZ0dpRER6eXo0ZFNGbFlMZGM5cHZpM1FvTWVPUXY?oc=5"
+      },
+      "prev_hash": "62c43f0942ac4d3c561c9a532ab37974135f3bf9d7d9e02ed7980d1d6631d101",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:08Z"
+    },
+    {
+      "asset": "ICICIBANK.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "b1c0c797404bdcd82dedefd9ba0a085d4c2cfb887540d6302afd0eae1a2783af",
+      "id": "news_6402d74ff9482006",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "ICICIBANK.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:07Z",
+        "id": "6402d74ff9482006",
+        "published_at": "2026-10-28T07:00:00Z",
+        "score": 1.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "What Makes ICICI Bank (IBN) a New Strong Buy Stock - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOVkdsbjRVOXNsUFY4cDZMVHFxWEhMalY1SkozdHBZN1hJa1luRnNwbXhYVk9qRVhUbm9mY2ZMX2tVUndzV1J3ZWZZQ0c1SHRhWTNOR1JSMnVuOS1BNEdzS24zMlJtaFM1Mm5IT1hkcnlOdEl5TDVrZlEwWVNsRjFWZG9rYjJnTEl2ZGpTU0NibThCdlVMcW1V?oc=5"
+      },
+      "prev_hash": "d7cbfb9e8c7449272e940149f84f4705df4e661784dd5474e05b2143dc81d7e3",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:07Z"
+    },
+    {
+      "asset": "ICICIBANK.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "9aea060321c2b503f69e0b3a9bc9741208e6604367d15169c32685aa7eaf4d67",
+      "id": "news_25bfbaea629dc49f",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "ICICIBANK.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:07Z",
+        "id": "25bfbaea629dc49f",
+        "published_at": "2026-12-15T08:55:20Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "ICICI Bank Allots 174,181 Equity Shares Under Employee Stock Option Scheme - TipRanks",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPWmltNGhRNzBtNnlRQmt5YXBabEVycEVVQ0xlWFlfc0tSb3ZJeUdHWHRIZjFJVERzRFpIcEg3WndQTV95ODBfVU9jVWVzVGt3VkRIV25Uajc2YkFUcGl4Z0FTWXVSTmxkVHRjeFFtTVRwRHNmdkx6SWZjUkxvSS1xcnU1MjBnUm9JeHBLYmRFaDE1VEdpOG51UGF0SC1ER01CLWlzQUsxVEpsRlZTbkUxNFR2RXI4dmQ0NXQ3UmVJM21Fb1U?oc=5"
+      },
+      "prev_hash": "b1c0c797404bdcd82dedefd9ba0a085d4c2cfb887540d6302afd0eae1a2783af",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:07Z"
+    },
+    {
+      "asset": "ICICIBANK.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "59c97c225013c34fd8876ce1898f55e450e085beb683d2c3bb5d1a20f76e4140",
+      "id": "news_f7b66617803b4840",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "ICICIBANK.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:07Z",
+        "id": "f7b66617803b4840",
+        "published_at": "2026-12-02T08:00:00Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "If You Invested $100 In ICICI Bank Stock 15 Years Ago, You Would Have This Much Today - Benzinga",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQaUlDWmdjZ1J4enptX2VRVEc1eEJMZnNDV2hXQXdXYjZaZTZWVG1JVUpac0tva2pFQ08ycjQ4WjA4cUoyY09nLUFVNkdIMy1KRlRRVWVqRzFwdlVydHpxekRlTVlpUldSUWdESkVxaFMzSkFhaWZCRU1Vd2J6Sy1oYXA0bW9MNXVTQlBqSkJ2Y29aNXlaTm42WXVCM1hqQ3B0TzZuNGFqcVlKcmMxelJ0bTM1Si1HZkJPQzJfdw?oc=5"
+      },
+      "prev_hash": "9aea060321c2b503f69e0b3a9bc9741208e6604367d15169c32685aa7eaf4d67",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:07Z"
+    },
+    {
+      "asset": "HDFCBANK.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "0ea1f7a04ad1433f7fc6473d3dfc17cf51c6a8cd0f394eda13e60a8771b4a5bd",
+      "id": "news_a62fd4daf3873903",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "HDFCBANK.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:06Z",
+        "id": "a62fd4daf3873903",
+        "published_at": "2026-12-21T05:59:56Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "HDFC Bank shares slip after flat opening - BusinessLine",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUmNwYm9VekZJbXo1T1Y5M0w5ZGVqQkZVVE9mME94bFhHa1h4eWhUTHp4NU00eDl6RXdnM3R5d2kwZl9CR01saUMxZUVSVUVJX2RxZHNVVzVuN3hUc2E2OVhqMjBIOWlMdjZTaXpDTmZrVld5aDJ0eWtrTUxjZzBtOUdtRnEzVHE4Q1VDc1h3M1k2V0Q0el80R2NBNlV1SzVDN2lJS3h1RmtkYk5JSUY2OHdhbl81OFBrZzFn0gHCAUFVX3lxTE5xTVladk51QzN0dzQ5dnZheTctTXBkYXc3TFpweXQyTUpheTJmY2ZSWjNfX1ZlQlMtV29RS2EzZ0htZE9saVpENkZqUHBIbng3NGtsMnpwVHhTNU5FNmlfUjM1NkpPVmhNazVwM1Q0SXMwdW43M1VJQkNDbTdOSnFvWkJMNUxDQTlTSDBETzBlb0Q2SjByR2w3b19ZbU92U1pDYVlhbFFpV0NBUUQtS21ZTWE2cU8zMWp1ZERzQ195a2VR?oc=5"
+      },
+      "prev_hash": "931b37381ec65ba2bc5244c8485ae2ee5b60dbeb0ca3949f265dc587360cadcc",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:06Z"
+    },
+    {
+      "asset": "HDFCBANK.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "d7cbfb9e8c7449272e940149f84f4705df4e661784dd5474e05b2143dc81d7e3",
+      "id": "news_9d2b3198eb2915ca",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "HDFCBANK.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:06Z",
+        "id": "9d2b3198eb2915ca",
+        "published_at": "2026-12-21T08:23:32Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "HDFC Bank, RIL among JioBlackRock Mutual Fund's top 10 stock holdings in November - The Economic Times",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOSDQ0VzV3R09ZZjNjWk5HdG9oZDR3bGtvaW1SX21VQUNzYl8yeGJPY2h4cU5GOHBsMGJfSXFqSmZpNlJycHBvTnk1bklmaE1QcVFSek5TMGpoc0J4MDZBYTlEQnh5eGFPTmtKUldyRWNodTFVWXdOaE92OFV1V3RlTFJoQXplX0FzRGZCMnJoRVRLMXdLOVJ4SGQtdl8wM050MFR5R2hfSGNRSEx4XzdUN0VHX3J0dTFOWHB5dUZDeWxDMldnZFc4OUxvOE5wbzNUNjRvN1AyOUt0WXc?oc=5"
+      },
+      "prev_hash": "0ea1f7a04ad1433f7fc6473d3dfc17cf51c6a8cd0f394eda13e60a8771b4a5bd",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:06Z"
+    },
+    {
+      "asset": "BNB-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "327609b8100a2ed0aae5d73328a1673e063414216a2bb59bffd3fe446b473877",
+      "id": "snap_BNB-USD_2026-12-21_094955Z",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "asset": "BNB-USD",
+        "dropped_partial_bar": true,
+        "file_hash": "e2f87d2e801a68c3a3a3616d97abfac68d5d5b48f9f70e6ca8f884943529c697",
+        "file_path": "data/prices/2026/12/2026-12-21/BNB-USD.csv.gz",
+        "first_bar_date": "2026-09-21",
+        "last_bar_date": "2026-12-20",
+        "rows": 91,
+        "source": "yfinance"
+      },
+      "prev_hash": "3f504c678d92fdc95f44d118e12a99cafb47199b8b9390a5aad5fb8992923487",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "data_snapshot.v1",
+      "ts": "2026-12-21T09:50:05Z"
+    },
+    {
+      "asset": "HDFCBANK.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "931b37381ec65ba2bc5244c8485ae2ee5b60dbeb0ca3949f265dc587360cadcc",
+      "id": "news_ad186009a5816326",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "HDFCBANK.NS"
+        ],
+        "fetched_at": "2026-12-21T09:50:05Z",
+        "id": "ad186009a5816326",
+        "published_at": "2026-12-21T06:12:00Z",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "HDFC Bank shares slip after flat opening - TradingView",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNa3BKMFh2bDZpS0k3d3U3ZEhCN0dlOXZ3YkdWRXVDMkZQRGZUVjRENTZvZUZnWU02aTdlSkpQTlEzNU5nbWVzOFI0VTNGUVRqX0p2VlAyWjJsb2MtZ0VyN1EwbGg2Z29jUFVWNk5NcGhkTWRGaXhJSTIzU09taGZVSmo1WTZ5ZWFWT25uSktlV2ZBVkdrR1BBcV9PcFA0UQ?oc=5"
+      },
+      "prev_hash": "327609b8100a2ed0aae5d73328a1673e063414216a2bb59bffd3fe446b473877",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:50:05Z"
+    },
+    {
+      "asset": "BTC-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "388bb4af76b5e373de7046465de90d2f3326d15558e5311336deead2282cad35",
+      "id": "snap_BTC-USD_2026-12-21_094955Z",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "asset": "BTC-USD",
+        "dropped_partial_bar": true,
+        "file_hash": "3049afeb1ca9fbea2aed8e59f510701f6d922d955b42f1868ff63cfa50e0e066",
+        "file_path": "data/prices/2026/12/2026-12-21/BTC-USD.csv.gz",
+        "first_bar_date": "2026-09-21",
+        "last_bar_date": "2026-12-20",
+        "rows": 91,
+        "source": "yfinance"
+      },
+      "prev_hash": "b0cba9d7fdf85715a69740d27f7e341493eed87c254c0ebeea01495c07241921",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "data_snapshot.v1",
+      "ts": "2026-12-21T09:50:04Z"
+    },
+    {
+      "asset": "ETH-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "cb4782d5f4f15c90bc741ad6f8a6e4d87f75863ac4642a52c5c8c41c0fd9f390",
+      "id": "snap_ETH-USD_2026-12-21_094955Z",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "asset": "ETH-USD",
+        "dropped_partial_bar": true,
+        "file_hash": "3a49510b684339f8e6acdf60ee57a4f991fb60e0e2a50157ad6ef29a027efcd2",
+        "file_path": "data/prices/2026/12/2026-12-21/ETH-USD.csv.gz",
+        "first_bar_date": "2026-09-21",
+        "last_bar_date": "2026-12-20",
+        "rows": 91,
+        "source": "yfinance"
+      },
+      "prev_hash": "388bb4af76b5e373de7046465de90d2f3326d15558e5311336deead2282cad35",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "data_snapshot.v1",
+      "ts": "2026-12-21T09:50:04Z"
+    },
+    {
+      "asset": "SOL-USD",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "3f504c678d92fdc95f44d118e12a99cafb47199b8b9390a5aad5fb8992923487",
+      "id": "snap_SOL-USD_2026-12-21_094955Z",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "asset": "SOL-USD",
+        "dropped_partial_bar": true,
+        "file_hash": "60b57227604c27d8b8430f3822cb394c302e5a600c77023a8c0957de233b0673",
+        "file_path": "data/prices/2026/12/2026-12-21/SOL-USD.csv.gz",
+        "first_bar_date": "2026-09-21",
+        "last_bar_date": "2026-12-20",
+        "rows": 91,
+        "source": "yfinance"
+      },
+      "prev_hash": "cb4782d5f4f15c90bc741ad6f8a6e4d87f75863ac4642a52c5c8c41c0fd9f390",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "data_snapshot.v1",
+      "ts": "2026-12-21T09:50:04Z"
+    },
+    {
+      "asset": "MSFT",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "302c24bd869a76277818ab183f751cf0664ae30d0319b4a4ad88fa00508fc1de",
+      "id": "snap_MSFT_2026-12-21_094955Z",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "asset": "MSFT",
+        "dropped_partial_bar": false,
+        "file_hash": "92c6dba08279cc1b8ca8b2c7e28cd7e0f14af023ee542177d90adcf2ed1c20ad",
+        "file_path": "data/prices/2026/12/2026-12-21/MSFT.csv.gz",
+        "first_bar_date": "2026-09-21",
+        "last_bar_date": "2026-12-18",
+        "rows": 64,
+        "source": "yfinance"
+      },
+      "prev_hash": "c1d04451bd258a84eed12e9da96588d429d62b00d560b7af8bbc955a0198faf6",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "data_snapshot.v1",
+      "ts": "2026-12-21T09:50:03Z"
+    },
+    {
+      "asset": "NVDA",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "b0cba9d7fdf85715a69740d27f7e341493eed87c254c0ebeea01495c07241921",
+      "id": "snap_NVDA_2026-12-21_094955Z",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "asset": "NVDA",
+        "dropped_partial_bar": false,
+        "file_hash": "bf1f95ca1e2f4c9269ccd06858211732b385995f709ead7a3aeb61a6f933dd07",
+        "file_path": "data/prices/2026/12/2026-12-21/NVDA.csv.gz",
+        "first_bar_date": "2026-09-21",
+        "last_bar_date": "2026-12-18",
+        "rows": 64,
+        "source": "yfinance"
+      },
+      "prev_hash": "302c24bd869a76277818ab183f751cf0664ae30d0319b4a4ad88fa00508fc1de",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "data_snapshot.v1",
+      "ts": "2026-12-21T09:50:03Z"
+    },
+    {
+      "asset": "GOOGL",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "c1d04451bd258a84eed12e9da96588d429d62b00d560b7af8bbc955a0198faf6",
+      "id": "snap_GOOGL_2026-12-21_094955Z",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "asset": "GOOGL",
+        "dropped_partial_bar": false,
+        "file_hash": "89c186936b76b899192696f369a1e9b80ea6aa29500a909bb5b68e2a3abb55b7",
+        "file_path": "data/prices/2026/12/2026-12-21/GOOGL.csv.gz",
+        "first_bar_date": "2026-09-21",
+        "last_bar_date": "2026-12-18",
+        "rows": 64,
+        "source": "yfinance"
+      },
+      "prev_hash": "fb3a3ff5a9a6e45b6404329b96bfbe76de2d841692099ec97ed939752adb2332",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "data_snapshot.v1",
+      "ts": "2026-12-21T09:50:02Z"
+    },
+    {
+      "asset": "AMZN",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "fb3a3ff5a9a6e45b6404329b96bfbe76de2d841692099ec97ed939752adb2332",
+      "id": "snap_AMZN_2026-12-21_094955Z",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "asset": "AMZN",
+        "dropped_partial_bar": false,
+        "file_hash": "ae3a55da947a3876bffe8e4cda3ed7b07ae04bb306b03754a8455c25e65ede36",
+        "file_path": "data/prices/2026/12/2026-12-21/AMZN.csv.gz",
+        "first_bar_date": "2026-09-21",
+        "last_bar_date": "2026-12-18",
+        "rows": 64,
+        "source": "yfinance"
+      },
+      "prev_hash": "07abc819d24e4ad5d8438cf18dec6741a82ae6fba9605248cd50d88ee97a48bc",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "data_snapshot.v1",
+      "ts": "2026-12-21T09:50:01Z"
+    },
+    {
+      "asset": "TCS.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "50eadb85a52d9293aa0e70bc0aa93e09a0a40366969fe989385fd6f061c5c6be",
+      "id": "snap_TCS.NS_2026-12-21_094955Z",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "asset": "TCS.NS",
+        "dropped_partial_bar": false,
+        "file_hash": "57249434a55c5340c3558ab83c70c010db0775e0b8ae11eccae3f88c39b86448",
+        "file_path": "data/prices/2026/12/2026-12-21/TCS.NS.csv.gz",
+        "first_bar_date": "2026-09-21",
+        "last_bar_date": "2026-12-21",
+        "rows": 62,
+        "source": "yfinance"
+      },
+      "prev_hash": "230defa1f7f641d91270c7b33614a24d9b44b88af8d825d0ce5f73605a884f8b",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "data_snapshot.v1",
+      "ts": "2026-12-21T09:50:00Z"
+    },
+    {
+      "asset": "AAPL",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "07abc819d24e4ad5d8438cf18dec6741a82ae6fba9605248cd50d88ee97a48bc",
+      "id": "snap_AAPL_2026-12-21_094955Z",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "asset": "AAPL",
+        "dropped_partial_bar": false,
+        "file_hash": "d19000efdfcbda5ff2508127379ab79b812326541855a6d972b9d607272d0b8a",
+        "file_path": "data/prices/2026/12/2026-12-21/AAPL.csv.gz",
+        "first_bar_date": "2026-09-21",
+        "last_bar_date": "2026-12-18",
+        "rows": 64,
+        "source": "yfinance"
+      },
+      "prev_hash": "50eadb85a52d9293aa0e70bc0aa93e09a0a40366969fe989385fd6f061c5c6be",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "data_snapshot.v1",
+      "ts": "2026-12-21T09:50:00Z"
+    },
+    {
+      "asset": "RELIANCE.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "230defa1f7f641d91270c7b33614a24d9b44b88af8d825d0ce5f73605a884f8b",
+      "id": "snap_RELIANCE.NS_2026-12-21_094955Z",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "asset": "RELIANCE.NS",
+        "dropped_partial_bar": false,
+        "file_hash": "7edf9df3a8a1b712dfbb00fe10895b55c9d064688a382e4ba60b8dd3d37c5ddb",
+        "file_path": "data/prices/2026/12/2026-12-21/RELIANCE.NS.csv.gz",
+        "first_bar_date": "2026-09-21",
+        "last_bar_date": "2026-12-21",
+        "rows": 62,
+        "source": "yfinance"
+      },
+      "prev_hash": "c7d84ab6e44f9deff2d4904f6de7e0e69d5ad76b22440be3445fbf45aa1e7923",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "data_snapshot.v1",
+      "ts": "2026-12-21T09:49:58Z"
+    },
+    {
+      "asset": "INFY.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "c7d84ab6e44f9deff2d4904f6de7e0e69d5ad76b22440be3445fbf45aa1e7923",
+      "id": "snap_INFY.NS_2026-12-21_094955Z",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "asset": "INFY.NS",
+        "dropped_partial_bar": false,
+        "file_hash": "cd5eda64e8561b66d3c1fb566ef03e15c2830d8d8b05a210464addd979a06a80",
+        "file_path": "data/prices/2026/12/2026-12-21/INFY.NS.csv.gz",
+        "first_bar_date": "2026-09-21",
+        "last_bar_date": "2026-12-21",
+        "rows": 62,
+        "source": "yfinance"
+      },
+      "prev_hash": "7f10cf5da43624347ef208b0d2eaf5ccc643070b273a306dbe5a0fcd89b00c5a",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "data_snapshot.v1",
+      "ts": "2026-12-21T09:49:57Z"
+    },
+    {
+      "asset": "HDFCBANK.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "96d8d950d7091c9888b5d46f14ac00fb6a35893ab6d09969b102a0c1dfc8fd07",
+      "id": "snap_HDFCBANK.NS_2026-12-21_094955Z",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "asset": "HDFCBANK.NS",
+        "dropped_partial_bar": false,
+        "file_hash": "168d517fa826c3fac5bf7b2b917da1cc862afa6ccd00f98c74bbd9a9fabf6264",
+        "file_path": "data/prices/2026/12/2026-12-21/HDFCBANK.NS.csv.gz",
+        "first_bar_date": "2026-09-21",
+        "last_bar_date": "2026-12-21",
+        "rows": 62,
+        "source": "yfinance"
+      },
+      "prev_hash": "c9d9ae24dd7ebaf16e8080e4b0a0415bea2e4c8fbc905e8649ff2237af972aba",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "data_snapshot.v1",
+      "ts": "2026-12-21T09:49:56Z"
+    },
+    {
+      "asset": "ICICIBANK.NS",
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "7f10cf5da43624347ef208b0d2eaf5ccc643070b273a306dbe5a0fcd89b00c5a",
+      "id": "snap_ICICIBANK.NS_2026-12-21_094955Z",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "asset": "ICICIBANK.NS",
+        "dropped_partial_bar": false,
+        "file_hash": "2bbf8fe601b2f06b56da9b7fb2a9da0183b6e73b1c5034e86e6b90ed895248bc",
+        "file_path": "data/prices/2026/12/2026-12-21/ICICIBANK.NS.csv.gz",
+        "first_bar_date": "2026-09-21",
+        "last_bar_date": "2026-12-21",
+        "rows": 62,
+        "source": "yfinance"
+      },
+      "prev_hash": "96d8d950d7091c9888b5d46f14ac00fb6a35893ab6d09969b102a0c1dfc8fd07",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "data_snapshot.v1",
+      "ts": "2026-12-21T09:49:56Z"
+    },
+    {
+      "asset": null,
+      "code_commit": "950b083",
+      "component": "engine.daily",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "c9d9ae24dd7ebaf16e8080e4b0a0415bea2e4c8fbc905e8649ff2237af972aba",
+      "id": "corr_provenance_phase1_seed_2026-12-21",
+      "market": null,
+      "model_version": null,
+      "payload": {
+        "corrects_id": "hb_run_seed_2026-12-21_01",
+        "reason": "Honest provenance annotation: the 40 records seeded in Phase 1 were chained on 2026-12-21 from earlier Vitta files. Proof of timing starts strictly from the first external timestamp.",
+        "replacement_payload": {
+          "provenance": "imported_from_vitta",
+          "source_files": {
+            "news_log.jsonl": {
+              "sha256": "5256a516d6326fdd7187e0453aa18f55266357370251bb8721a8f5fa13dc6f30"
+            },
+            "prediction_ledger.json": {
+              "sha256": "0540f3b7b728eb2545f9bf0114bf47807e9e28d6a3fd1d11e3064094181ad3bf"
+            }
+          }
+        }
+      },
+      "prev_hash": "489f02ea8ff808470449bad1d0edf2f58e6699d073c93967fba10b851707c2aa",
+      "run_id": "run_engine_20261221T094955Z",
+      "schema": "correction.v1",
+      "ts": "2026-12-21T09:49:55Z"
+    },
+    {
+      "asset": "RELIANCE.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "d2ab83debf515455b77c41c87c148805a3d5e508c14c5e6faf2f66c1716c983a",
+      "id": "news_95821684711f",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "RELIANCE.NS"
+        ],
+        "fetched_at": "2026-12-21T08:49:55.128999+00:00",
+        "id": "95821684711f973238ed3b8a",
+        "published_at": "2026-12-10T08:00:00+00:00",
+        "score": -1.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "IT, Reliance lead decline as Indian shares fall after US rate hike - Reuters",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcWxNQlZHWndidDNrSkZJT3FXa3lCamIwQzFUR2lBdV85R2RKcVJPTWJGaDFSMHkwdVhCWDFqSTNJcVZJYy16QlpZTDJ3eUdJbEx1b3hxTXVjMjRuemQtNmdkcnNLSlJ3ZnRnRVl2RmdrUVVXU0hVam4tcmI3a08yS3dQNFVvNlhrOWphYjFlSUpWSFl6ZFFNMVd6TW9kVUN6Ui1rMWg1YldUWXM?oc=5"
+      },
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "TCS.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "9d4fe6cf416212335fc03e17382daf995ebd7e1c7ef9e420497e25ab049ab778",
+      "id": "news_445dbb8b12ff",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "TCS.NS"
+        ],
+        "fetched_at": "2026-12-21T08:49:55.128999+00:00",
+        "id": "445dbb8b12ff5b54507f71c2",
+        "published_at": "2026-12-18T08:00:00+00:00",
+        "score": 1.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Tata Consultancy Services Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit",
+        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORnN4VzB3OXRpcnRraEFqVFY2UTFfZllnSkFUdEppVEc5SnpCbjJZbm9hRWFGMDlNam5BTVd2eHpSQ2luR0VMcVoyaWFCd2RCVHZOZVZxU0oyVDhTU2NnYldqZUVxS29ZY2hORFRTaTJ5YWczOUhnbG1xS0RjZ196N3BnYnFQZw?oc=5"
+      },
+      "prev_hash": "d2ab83debf515455b77c41c87c148805a3d5e508c14c5e6faf2f66c1716c983a",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "HDFCBANK.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "4859f1728885e960fa31b728ff23e1ff75f8d17fc8b617f93eab07f0adcedc72",
+      "id": "news_de1b2d59bf4b",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "HDFCBANK.NS"
+        ],
+        "fetched_at": "2026-12-21T08:49:55.128999+00:00",
+        "id": "de1b2d59bf4b333dd7736a15",
+        "published_at": "2026-12-17T08:11:15+00:00",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "HDFC Bank shares slips as ESG Rating disclosed, stock hovers near \u20b9874 - TradingView",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQTzJIZjhNbENBOW9xZXJqSklCZGtmeDQzdUEyWHNnTjVQVUZhWTM2M3dKUVo1RkNWR3hWZThReEZTekVRUGExU19vdEZObEt0QjVKdXl1UzFqQUpDODZlYUY1blJ4cEgwLVc5aFB3TlJvalNEYWNtRHJTdk5kbUhDQXBvc1Jpa1BqdlhqMEEtU3NSMUhzdEdobmFVb1phNU54Z0l2M0p1SGc2Y3VwT0ZPOVZ3OEpSc3BvSjVYeVBwcE9Yb1U?oc=5"
+      },
+      "prev_hash": "9d4fe6cf416212335fc03e17382daf995ebd7e1c7ef9e420497e25ab049ab778",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "INFY.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "872180d5267cec2e2cdfe0a450fddd08d6810306b2d133d27883414eca0274f7",
+      "id": "news_c79000ceff76",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "INFY.NS"
+        ],
+        "fetched_at": "2026-12-21T08:49:55.128999+00:00",
+        "id": "c79000ceff76e22774c0d10e",
+        "published_at": "2026-12-14T01:00:00+00:00",
+        "score": 1.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Weekly Recap: Moshe Katri favors INFY and shares gain on partnership - TradingView",
+        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPbjVKdm5TbDFMT042Z2lqdDlaUnFoM1hSdDhQSzhpaDVTWlBRSUJ4SlRHbHZJNVBOTFBxUkhveHdxQmw1X2s0cldWYmlBMy1saXR4N2J4V2NLaDBNcGdaNW1vdUQ2b3ZTNnN0VVhSRHJUbWJEXzhfZ1F0Qk05MW9PZmJkUW56VlcxdFhDa1dUSG5DU1RSQ0Zmakw2UTlMMGstcjl0Wjd1LWp5VjJ1RU9yZWF0dEthM0xsZVN2U0YwZ3duRnhqNnBUbg?oc=5"
+      },
+      "prev_hash": "4859f1728885e960fa31b728ff23e1ff75f8d17fc8b617f93eab07f0adcedc72",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "ICICIBANK.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "486f42795e20bb50d73f29ea2be8e73e536ff134388c6e8e765661cfdaba5ce8",
+      "id": "news_db34ddf738ff",
+      "market": "india",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "ICICIBANK.NS"
+        ],
+        "fetched_at": "2026-12-21T08:49:55.128999+00:00",
+        "id": "db34ddf738ff5b70a5599538",
+        "published_at": "2026-12-17T20:59:00+00:00",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "ICICI Bank Share Price Today, ICICI Bank Stock Price Live NSE/BSE Updates - The Economic Times",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQX203dWxrZzRtNEZVQVFkRUVXMVdIblBYdzRjQmw5em14S3g4MVlqQkZreTRzdUtfR2oxdEplVnQ3dW1WSWl3bjNPeG5EWVhwU3dBanNmT2RReDRoRWZnRkdOamNfdTdDMUJaYmFreW0tUEduS1NmRjFUX1dyelVSbXd5bw?oc=5"
+      },
+      "prev_hash": "872180d5267cec2e2cdfe0a450fddd08d6810306b2d133d27883414eca0274f7",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "AAPL",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "986ede429b2188244faabb3a17de558f631fccb6e5ca32dd26c5dea958f4e63b",
+      "id": "news_3538a3155b34",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "AAPL"
+        ],
+        "fetched_at": "2026-12-21T08:49:55.128999+00:00",
+        "id": "3538a3155b34d150701cbe28",
+        "published_at": "2026-12-18T21:00:00+00:00",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5TSWlVaERqVVBsb2hTVzZaa3l2bkpRTGZVT0lzaGo2TDNNRzVKMkttcFRXV2U1T1RDLVBLNktsRmxVcTNtbXpmTGFLUHdsT3VmR1E?oc=5"
+      },
+      "prev_hash": "486f42795e20bb50d73f29ea2be8e73e536ff134388c6e8e765661cfdaba5ce8",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "MSFT",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "48f3a464ddd37b470da998d50e1b3058c702a195a5ecb9f6300b608f23b5796b",
+      "id": "news_2ee90b9bcd56",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "MSFT"
+        ],
+        "fetched_at": "2026-12-21T08:49:55.128999+00:00",
+        "id": "2ee90b9bcd568daa1fb9cfaf",
+        "published_at": "2026-12-18T21:15:01+00:00",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Microsoft Corp (MSFT) Stock Price and Data - Business Insider",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE54MkttT3BmSDdpamVRcmRQSjJyWGdfYUZzaFBKdG0xRXJ5VGRDSXhKam9ySHJpam5lSEx3YXJaREM2cXJxVV8xQklNZDdrSVM4XzRwY09sMXd4QWh4Y0o3anE5bFFlTzJD?oc=5"
+      },
+      "prev_hash": "986ede429b2188244faabb3a17de558f631fccb6e5ca32dd26c5dea958f4e63b",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "NVDA",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "e77b81ca5726b08d01e092d9cef8681cff131fc9dba951a9335698acb2c86496",
+      "id": "news_38ae9f6d0863",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "NVDA"
+        ],
+        "fetched_at": "2026-12-21T08:49:55.128999+00:00",
+        "id": "38ae9f6d086364e7f1be8647",
+        "published_at": "2026-12-18T21:00:01+00:00",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51M3YyYUhDNzU1Y2Rjb1RZakJNc2s1NWlnbHBYS1RWTTJyNnpzNUFiUEVJQmRoSElldkd0Z3Bva0s1UURoUFpJcDVxZnRJZXdDcGc?oc=5"
+      },
+      "prev_hash": "48f3a464ddd37b470da998d50e1b3058c702a195a5ecb9f6300b608f23b5796b",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "GOOGL",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "c8e07143e9a77867e6b1df43817891b132be00f5b9579b5ed48c7a3a66790a55",
+      "id": "news_e473318751d7",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "GOOGL"
+        ],
+        "fetched_at": "2026-12-21T08:49:55.128999+00:00",
+        "id": "e473318751d73e3390edfe82",
+        "published_at": "2026-12-21T01:21:15+00:00",
+        "score": 1.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Alphabet: Neon, Nano Banana, A Test Of Conviction, And A Price Too Attractive (Rating Upgrade) - Seeking Alpha",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOGJzMjVoSzZxYTg1RVJ2NmE3blZQNUtRNnpZT3N1V05saWRPWElrc2ZBQ3dmYVB3a25QSXg1ZF93aUdvdWFTLWZ0czJrMzZoRVZ1UDliMVVuSGstbWw2d2cyU0NZQmhacVNTLUMxTHVjTnE2dHZ6TElaOTJRZDRoQlNGWkNLd0FkYmpzcnRsNURFaEVNQm1IVGNSR0J3M1AtSjViY3BR?oc=5"
+      },
+      "prev_hash": "e77b81ca5726b08d01e092d9cef8681cff131fc9dba951a9335698acb2c86496",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "AMZN",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "0047a926232cafa86059c0c319f2d6ee961f191a64a3d1682e6ee02201450c01",
+      "id": "news_145feeaa5720",
+      "market": "us",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "AMZN"
+        ],
+        "fetched_at": "2026-12-21T08:49:55.128999+00:00",
+        "id": "145feeaa57201fcf6fecd711",
+        "published_at": "2026-12-18T06:14:00+00:00",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Jim Cramer Says AMZN Stock Is Ready To \u2018Break Out\u2019 Even As Amazon's NYC Delivery Model Faces Major Shake-Up - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNUTRrcEhCTHROTFprbXlYcFM3SUFYY0dLV3JaZnpGVEhjNlJrbWk4Z3hRRkVNcVBxOXUtTlpiUzJvbUlNbl96RkNUMWJXdjlZZzhtU3hMcEV2ekRtd1pCTk04MDdHeldoZU5kX1RMeXFLMlg4bmRtLURpT2x1TVpNMDhkZ2JrcC1QcnU3NE1WVzJXdlJFY0E?oc=5"
+      },
+      "prev_hash": "c8e07143e9a77867e6b1df43817891b132be00f5b9579b5ed48c7a3a66790a55",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "BTC-USD",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "10934e672bab0f399074026c5d0d8648b7156d2217f7cbebd75566ac98fc7d9a",
+      "id": "news_fd770754471c",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "BTC-USD"
+        ],
+        "fetched_at": "2026-12-21T08:49:55.128999+00:00",
+        "id": "fd770754471c2d7950313e1e",
+        "published_at": "2026-12-21T01:28:00+00:00",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Adam Back sparks speculation with comment about Satoshi moving bitcoin - CoinDesk",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMTJJaXdOeXlIQ3hVOGxnSnFNQkQ2VW9NS3ZCMTh5RzlmbVdzWHhYUzV2WTlFVUtWLTRLQ1VrUVlzQ3VBZTRVcWtyalh6TTNwMktUTW1zZGxBX0JjZmJMWnVpOVpGdUpfWEtMNTRtc0ZQdS1oZ2JvYXJrbkd3bFo0bzFNTkpsU04zbW9yRUY4UFpYYVZHWTYyS3lsSVN6VENtSmduRTFHTFU5M2NGWjBEcW8zZXZIRmt5eGxB?oc=5"
+      },
+      "prev_hash": "0047a926232cafa86059c0c319f2d6ee961f191a64a3d1682e6ee02201450c01",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "ETH-USD",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "68e958e01d8c5126af171c2a2bc4e730e3a8cca926bacfdd34de058c66a726fc",
+      "id": "news_2959aeafe80d",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "ETH-USD"
+        ],
+        "fetched_at": "2026-12-21T08:49:55.128999+00:00",
+        "id": "2959aeafe80ddb2d2c014011",
+        "published_at": "2026-12-21T05:34:26+00:00",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Dogecoin bridge loses $5 million after attacker mints 2 septillion fake DOGE - CoinDesk",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQa05VZTJfSUtiUjkwVTBpV3d6cTU5MVdsajFLX2IzZnMxMHBraEtiS2thakhKaEhoam4zT0h5LXQxN0sxWUVoSjFRZ2l5Tk8xT1NnZlEwYVRiWWNhemNKeFRFZ3hiR3pQdG5ydzNEQVlZTnh0eG1DQ0R2UGZVbDZzWUpHQjE1VjhaM2VLMWFUTWdfd2NaRkJ4U1dyYl9yR1JmTUxvaE4wVWtwNkFSMkNLamxQaU5lMHdzV3Nr?oc=5"
+      },
+      "prev_hash": "10934e672bab0f399074026c5d0d8648b7156d2217f7cbebd75566ac98fc7d9a",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "SOL-USD",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "4480533f987172e132559712eb00bc8e19a663c067205da250d587f9ea9baf95",
+      "id": "news_2c171fd2d6b9",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "SOL-USD"
+        ],
+        "fetched_at": "2026-12-21T08:49:55.128999+00:00",
+        "id": "2c171fd2d6b96fd150b32727",
+        "published_at": "2026-12-21T08:04:42+00:00",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "SOL price on Dec 21, 2026 at 4am EST Crypto Prediction Market - Robinhood",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZGlnUl94Q2sydUwwTkFvY3dkcGxMdy1MU3ktMUlyVmE2b0J0MXdCVjNhVHBsMzR1emVvLTY0Zko3Zl8tZ3RGanpSN2JpY01jemRXaFhGVXdCMHpUS19VZVVROWpaN3NuTnlvbnpJZmN2MkM3SVhmLWRGQUZicHg2eUNQWUlwbVZvZHdBaWVCbDlIMVFkZFR2Y3JKby1HOWRxYnQtUDNXWEpZLVBoNFE?oc=5"
+      },
+      "prev_hash": "68e958e01d8c5126af171c2a2bc4e730e3a8cca926bacfdd34de058c66a726fc",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "BNB-USD",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "4d640d1adf778759947eea7360440ee00b7ef5baf20b0efd9f54122ab24d5ec0",
+      "id": "news_e9cf97c33e64",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "assets": [
+          "BNB-USD"
+        ],
+        "fetched_at": "2026-12-21T08:49:55.128999+00:00",
+        "id": "e9cf97c33e64707961e1cba5",
+        "published_at": "2026-12-18T13:19:17+00:00",
+        "score": 0.0,
+        "scorer": "lexicon_v1",
+        "scorer_version": "1.0.0",
+        "source": "google_news_rss",
+        "title": "Changpeng Zhao (CZ) Sends a Big BNB Signal After Buying the Bitcoin Dip - BeInCrypto",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9mMkp0ZThfZlZ5djZVYnF1VTNEUUNsUzY1Q2duVUhaZlhCYUtjY1p2TGdxblJCcG5YMnJob2xxVWhyM0dBcEFBTHRGbGRiQWxvZ3RmMVI5SGptR0lVNUNRall4TG1uQjduRk9oVFRfSW1RT2s?oc=5"
+      },
+      "prev_hash": "4480533f987172e132559712eb00bc8e19a663c067205da250d587f9ea9baf95",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "news_item.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": null,
+      "code_commit": "0c621fb",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "a246bc443ed1245bbd7cb61835ddb84129af977a1e5dbf2e4e743f4ec475ce12",
+      "id": "corr_crypto_partial_candle_2026-12-21",
+      "market": "crypto",
+      "model_version": null,
+      "payload": {
+        "corrects_id": "pre_vault_crypto_2026-12-19_to_2026-12-21",
+        "reason": "yfinance returned in-progress UTC daily bars for 24/7 crypto tickers. 8 local rows and 12 pre-fix CI rows were excluded in production; fixed via drop_incomplete_crypto_bars() (df.index < today_utc).",
+        "replacement_payload": {
+          "fixed_commit": "0c621fb",
+          "status": "excluded_from_live_accuracy"
+        }
+      },
+      "prev_hash": "4d640d1adf778759947eea7360440ee00b7ef5baf20b0efd9f54122ab24d5ec0",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "correction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": null,
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "489f02ea8ff808470449bad1d0edf2f58e6699d073c93967fba10b851707c2aa",
+      "id": "hb_run_seed_2026-12-21_01",
+      "market": null,
+      "model_version": null,
+      "payload": {
+        "duration_sec": 0.5,
+        "finished": "2026-12-21T09:43:06Z",
+        "job": "vault_phase1_seed_readonly",
+        "started": "2026-12-21T09:43:06Z",
+        "status": "ok",
+        "versions": {
+          "news_items": 14,
+          "predictions": 19,
+          "resolutions": 5
+        }
+      },
+      "prev_hash": "a246bc443ed1245bbd7cb61835ddb84129af977a1e5dbf2e4e743f4ec475ce12",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "run_heartbeat.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    }
+  ],
+  "ledger": [
+    {
+      "asset": "HDFCBANK.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "6d10f3dfc2802afbae3d3a35cffcf116202ff8f6f3cf444553f9aecbb0d9a61a",
+      "id": "pred_HDFCBANK.NS_2026-12-21_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-21",
+        "asset": "HDFCBANK.NS",
+        "band_80_high": 883.6313,
+        "band_80_low": 848.8275,
+        "band_multiplier": 1.2816,
+        "base_close": 873.4,
+        "direction": "UP",
+        "features_hash": "d4201004fd0c9196edc1ab8fbb03b11bfe54b6337d6f3d0c2b33cbdd005445a1",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.5009,
+        "prob_up_raw": 0.51,
+        "signal": "HOLD",
+        "target_date": "2026-12-22",
+        "vol_forecast": null
+      },
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "ICICIBANK.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "d3fd2c1ed5a8f8db0537b1c30cdaa0c769837f6e12128020404ed36674f42117",
+      "id": "pred_ICICIBANK.NS_2026-12-21_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-21",
+        "asset": "ICICIBANK.NS",
+        "band_80_high": 1647.6658,
+        "band_80_low": 1587.5464,
+        "band_multiplier": 1.2816,
+        "base_close": 1628.0,
+        "direction": "UP",
+        "features_hash": "32aae306c365549f811e27c2e8d4fcdeb7a6cbce50263290df3b96e4a9e1746a",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.5031,
+        "prob_up_raw": 0.5344,
+        "signal": "HOLD",
+        "target_date": "2026-12-22",
+        "vol_forecast": null
+      },
+      "prev_hash": "6d10f3dfc2802afbae3d3a35cffcf116202ff8f6f3cf444553f9aecbb0d9a61a",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "INFY.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "ac825f9cb8e132ff9c2b1db4d6f3bb3ae65bcc438d4e8523ec6eab6605972a81",
+      "id": "pred_INFY.NS_2026-12-21_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-21",
+        "asset": "INFY.NS",
+        "band_80_high": 1142.6337,
+        "band_80_low": 1080.9426,
+        "band_multiplier": 1.2816,
+        "base_close": 1114.6,
+        "direction": "DOWN",
+        "features_hash": "905071b42c687384124b9f3a1487713d891b6676dda02d2abf114c886d0afb3e",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.49505,
+        "prob_up_raw": 0.445,
+        "signal": "HOLD",
+        "target_date": "2026-12-22",
+        "vol_forecast": null
+      },
+      "prev_hash": "d3fd2c1ed5a8f8db0537b1c30cdaa0c769837f6e12128020404ed36674f42117",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "RELIANCE.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "8e9f310669f6b586bbfc890b6f67ec61ead7f389d3555656478cd0c045b6900e",
+      "id": "pred_RELIANCE.NS_2026-12-21_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-21",
+        "asset": "RELIANCE.NS",
+        "band_80_high": 1270.863,
+        "band_80_low": 1219.1658,
+        "band_multiplier": 1.2816,
+        "base_close": 1234.6,
+        "direction": "DOWN",
+        "features_hash": "8360b37e7fd9db394d499a4e6e94160e9d26f5a6468831685facbcf119037ca0",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.49859,
+        "prob_up_raw": 0.4843,
+        "signal": "HOLD",
+        "target_date": "2026-12-22",
+        "vol_forecast": null
+      },
+      "prev_hash": "ac825f9cb8e132ff9c2b1db4d6f3bb3ae65bcc438d4e8523ec6eab6605972a81",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "TCS.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "2f535950184e9511ec8d5f8d778f09c20296958279ec040e8a9b3a7ddbf54627",
+      "id": "pred_TCS.NS_2026-12-21_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-21",
+        "asset": "TCS.NS",
+        "band_80_high": 2576.2062,
+        "band_80_low": 2439.17,
+        "band_multiplier": 1.2816,
+        "base_close": 2511.8,
+        "direction": "DOWN",
+        "features_hash": "0854d7c18c8d795cdc8c2e57f4bb15d599ee5539a725af25b94685cad26ce086",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.49784,
+        "prob_up_raw": 0.476,
+        "signal": "HOLD",
+        "target_date": "2026-12-22",
+        "vol_forecast": null
+      },
+      "prev_hash": "8e9f310669f6b586bbfc890b6f67ec61ead7f389d3555656478cd0c045b6900e",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "BNB-USD",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "5092443721fa3cc5b514d33da92e1736e531f399ea296a22183f88ac01ca4b94",
+      "id": "pred_BNB-USD_2026-12-20_h1",
+      "market": "crypto",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-20",
+        "asset": "BNB-USD",
+        "band_80_high": 462.9159,
+        "band_80_low": 434.53,
+        "band_multiplier": 1.2816,
+        "base_close": 450.8397,
+        "direction": "DOWN",
+        "features_hash": "d1e2b0f9c01121580bd9ddfbde9745960100166ab7ca0f8f182ac78e07935c3e",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.49092,
+        "prob_up_raw": 0.3991,
+        "signal": "SELL",
+        "target_date": "2026-12-21",
+        "vol_forecast": null
+      },
+      "prev_hash": "2f535950184e9511ec8d5f8d778f09c20296958279ec040e8a9b3a7ddbf54627",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "BTC-USD",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "2e5f6acd46a135956b728e378ea8ec5499de260a772dca7b9c1b56aba04a3a4c",
+      "id": "pred_BTC-USD_2026-12-20_h1",
+      "market": "crypto",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-20",
+        "asset": "BTC-USD",
+        "band_80_high": 47512.2402,
+        "band_80_low": 44606.5098,
+        "band_multiplier": 1.2816,
+        "base_close": 46406.3281,
+        "direction": "DOWN",
+        "features_hash": "d4347ff0bfa502288d5506b628dc0a3cc0a54f0d2c789679663a57cad17921b7",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.49154,
+        "prob_up_raw": 0.406,
+        "signal": "HOLD",
+        "target_date": "2026-12-21",
+        "vol_forecast": null
+      },
+      "prev_hash": "5092443721fa3cc5b514d33da92e1736e531f399ea296a22183f88ac01ca4b94",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "ETH-USD",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "adad21f45c3731264aed398e77f6d0af52c71701e7f99637dfda462353bd4009",
+      "id": "pred_ETH-USD_2026-12-20_h1",
+      "market": "crypto",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-20",
+        "asset": "ETH-USD",
+        "band_80_high": 1575.4255,
+        "band_80_low": 1457.5007,
+        "band_multiplier": 1.2816,
+        "base_close": 1540.1575,
+        "direction": "DOWN",
+        "features_hash": "77d3db18fa2c401009f503ff11466fa1ec9ebb428193384a3eb8255ea5df92ef",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.49656,
+        "prob_up_raw": 0.4618,
+        "signal": "HOLD",
+        "target_date": "2026-12-21",
+        "vol_forecast": null
+      },
+      "prev_hash": "2e5f6acd46a135956b728e378ea8ec5499de260a772dca7b9c1b56aba04a3a4c",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "SOL-USD",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "5f9fdd71a45aac03b78c28a9c617af6f308470a8b8eb7b1be4905d2642222b0f",
+      "id": "pred_SOL-USD_2026-12-20_h1",
+      "market": "crypto",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-20",
+        "asset": "SOL-USD",
+        "band_80_high": 61.6133,
+        "band_80_low": 56.8378,
+        "band_multiplier": 1.2816,
+        "base_close": 59.4429,
+        "direction": "DOWN",
+        "features_hash": "79c3c7630ad338cac96c2cee1b26d857d18ce1ad816ab0f9ef18a13dce1af49c",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.4996,
+        "prob_up_raw": 0.4955,
+        "signal": "HOLD",
+        "target_date": "2026-12-21",
+        "vol_forecast": null
+      },
+      "prev_hash": "adad21f45c3731264aed398e77f6d0af52c71701e7f99637dfda462353bd4009",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "AAPL",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "b9cbc8a55a52af1baeb6a654dbd3102b420a00385df3826793abf9c51bc46a1c",
+      "id": "pred_AAPL_2026-12-18_h1",
+      "market": "us",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-18",
+        "asset": "AAPL",
+        "band_80_high": 343.3044,
+        "band_80_low": 328.1746,
+        "band_multiplier": 1.2816,
+        "base_close": 337.76,
+        "direction": "UP",
+        "features_hash": "d203d127851e60d11668a0225af54ee107acc6926276cc99ee27944b6a5bedbe",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.52057,
+        "prob_up_raw": 0.7286,
+        "signal": "HOLD",
+        "target_date": "2026-12-19",
+        "vol_forecast": null
+      },
+      "prev_hash": "5f9fdd71a45aac03b78c28a9c617af6f308470a8b8eb7b1be4905d2642222b0f",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "AMZN",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "c6bdd2320240f217285bde2c1b51e1ab1e729416251bbde94b970f763c73dfee",
+      "id": "pred_AMZN_2026-12-18_h1",
+      "market": "us",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-18",
+        "asset": "AMZN",
+        "band_80_high": 272.344,
+        "band_80_low": 256.0883,
+        "band_multiplier": 1.2816,
+        "base_close": 264.38,
+        "direction": "UP",
+        "features_hash": "c98cc623217bd84eae39087b101c9a2d84e431997d86d8fc57ef21d2609cbe2d",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.50012,
+        "prob_up_raw": 0.5013,
+        "signal": "HOLD",
+        "target_date": "2026-12-19",
+        "vol_forecast": null
+      },
+      "prev_hash": "b9cbc8a55a52af1baeb6a654dbd3102b420a00385df3826793abf9c51bc46a1c",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "GOOGL",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "1cb0cc7c72f3b8c684ccbc286cfbff5a960734573f23716af0ee06556eef2e52",
+      "id": "pred_GOOGL_2026-12-18_h1",
+      "market": "us",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-18",
+        "asset": "GOOGL",
+        "band_80_high": 291.8654,
+        "band_80_low": 272.9386,
+        "band_multiplier": 1.2816,
+        "base_close": 282.49,
+        "direction": "DOWN",
+        "features_hash": "541ef114a5a604e4f8fa3e4768c4cf4d89ce4b2838fd1009fa9deddbff985d4b",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.4938,
+        "prob_up_raw": 0.4311,
+        "signal": "HOLD",
+        "target_date": "2026-12-19",
+        "vol_forecast": null
+      },
+      "prev_hash": "c6bdd2320240f217285bde2c1b51e1ab1e729416251bbde94b970f763c73dfee",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "HDFCBANK.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "d76c475fa3ca5c8e8421f025bdcd3d3f215aded521c4f5bc02e1173c984aaaa4",
+      "id": "pred_HDFCBANK.NS_2026-12-18_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-18",
+        "asset": "HDFCBANK.NS",
+        "band_80_high": 887.8351,
+        "band_80_low": 852.3697,
+        "band_multiplier": 1.2816,
+        "base_close": 876.45,
+        "direction": "DOWN",
+        "features_hash": "2771441cf96754358ae3251ff55a47b03ab720033c67e7f7e272b711a4581367",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.49927,
+        "prob_up_raw": 0.4919,
+        "signal": "HOLD",
+        "target_date": "2026-12-19",
+        "vol_forecast": null
+      },
+      "prev_hash": "1cb0cc7c72f3b8c684ccbc286cfbff5a960734573f23716af0ee06556eef2e52",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "HDFCBANK.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "b262b2d63259f92fc5c652b5d7857d682babcfe15141b97666a16760c8cf5cc6",
+      "id": "res_HDFCBANK.NS_2026-12-18_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "actual_close": 873.6,
+        "actual_date": "2026-12-21",
+        "hit": true,
+        "inside_band": true,
+        "prediction_id": "pred_HDFCBANK.NS_2026-12-18_h1",
+        "realized_5d_vol": null
+      },
+      "prev_hash": "d76c475fa3ca5c8e8421f025bdcd3d3f215aded521c4f5bc02e1173c984aaaa4",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "resolution.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "ICICIBANK.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "85a3afa3b585f861117e960c4da2e7b16cc653b7cd20052a555a4209166a0d2c",
+      "id": "pred_ICICIBANK.NS_2026-12-18_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-18",
+        "asset": "ICICIBANK.NS",
+        "band_80_high": 1656.996,
+        "band_80_low": 1595.5751,
+        "band_multiplier": 1.2816,
+        "base_close": 1636.3,
+        "direction": "UP",
+        "features_hash": "b4183d9d2fbf23f54b4946fa31594972f414ea38868594165f19285a5978ea72",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.51107,
+        "prob_up_raw": 0.623,
+        "signal": "HOLD",
+        "target_date": "2026-12-19",
+        "vol_forecast": null
+      },
+      "prev_hash": "b262b2d63259f92fc5c652b5d7857d682babcfe15141b97666a16760c8cf5cc6",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "ICICIBANK.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "6e55a20bc309ed7e9d72f2eb97370c562c4e8b9991db162126a6bd878cbe7241",
+      "id": "res_ICICIBANK.NS_2026-12-18_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "actual_close": 1629.9,
+        "actual_date": "2026-12-21",
+        "hit": false,
+        "inside_band": true,
+        "prediction_id": "pred_ICICIBANK.NS_2026-12-18_h1",
+        "realized_5d_vol": null
+      },
+      "prev_hash": "85a3afa3b585f861117e960c4da2e7b16cc653b7cd20052a555a4209166a0d2c",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "resolution.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "INFY.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "df26a021acb602a10bafa470ab13a9ce0a053c660917b6c0c35610d4bdee2b48",
+      "id": "pred_INFY.NS_2026-12-18_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-18",
+        "asset": "INFY.NS",
+        "band_80_high": 1131.6998,
+        "band_80_low": 1070.9448,
+        "band_multiplier": 1.2816,
+        "base_close": 1098.9,
+        "direction": "UP",
+        "features_hash": "e98720f5aa998dad531e96a565018d7cef4e7ef2ad5b939ee7dc16053159678c",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.50159,
+        "prob_up_raw": 0.5177,
+        "signal": "HOLD",
+        "target_date": "2026-12-19",
+        "vol_forecast": null
+      },
+      "prev_hash": "6e55a20bc309ed7e9d72f2eb97370c562c4e8b9991db162126a6bd878cbe7241",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "INFY.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "de6cf718f68e86b66c83b4de5867186e6c5dd5271f423f182aed6239f638a573",
+      "id": "res_INFY.NS_2026-12-18_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "actual_close": 1114.0,
+        "actual_date": "2026-12-21",
+        "hit": true,
+        "inside_band": true,
+        "prediction_id": "pred_INFY.NS_2026-12-18_h1",
+        "realized_5d_vol": null
+      },
+      "prev_hash": "df26a021acb602a10bafa470ab13a9ce0a053c660917b6c0c35610d4bdee2b48",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "resolution.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "MSFT",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "0767a0e1c83009732d5d4c13b80fbc48b847ce47f61883a3394b2efcee8df88c",
+      "id": "pred_MSFT_2026-12-18_h1",
+      "market": "us",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-18",
+        "asset": "MSFT",
+        "band_80_high": 464.6292,
+        "band_80_low": 437.3497,
+        "band_multiplier": 1.2816,
+        "base_close": 452.15,
+        "direction": "UP",
+        "features_hash": "115b1e7b4665778a258c39bfb726ce3422768b51e724769d83dbcbaacc3efd01",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.51418,
+        "prob_up_raw": 0.6576,
+        "signal": "HOLD",
+        "target_date": "2026-12-19",
+        "vol_forecast": null
+      },
+      "prev_hash": "de6cf718f68e86b66c83b4de5867186e6c5dd5271f423f182aed6239f638a573",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "NVDA",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "cfc13a8e8665090a827eecaef2cdff373e622c8be18cfb0f80e49ee245c29b56",
+      "id": "pred_NVDA_2026-12-18_h1",
+      "market": "us",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-18",
+        "asset": "NVDA",
+        "band_80_high": 153.666,
+        "band_80_low": 138.4161,
+        "band_multiplier": 1.2816,
+        "base_close": 141.22,
+        "direction": "UP",
+        "features_hash": "6e1bc2c89bab6bb057304f2f0fa2a547bad61efe0b2aac158f05c83211c18de3",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.50598,
+        "prob_up_raw": 0.5664,
+        "signal": "HOLD",
+        "target_date": "2026-12-19",
+        "vol_forecast": null
+      },
+      "prev_hash": "0767a0e1c83009732d5d4c13b80fbc48b847ce47f61883a3394b2efcee8df88c",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "RELIANCE.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "9584ba4e489fdbaf3bdfee72c21901d90fd834bcaac62dff50bb489596e33322",
+      "id": "pred_RELIANCE.NS_2026-12-18_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-18",
+        "asset": "RELIANCE.NS",
+        "band_80_high": 1284.6875,
+        "band_80_low": 1232.2912,
+        "band_multiplier": 1.2816,
+        "base_close": 1246.0,
+        "direction": "DOWN",
+        "features_hash": "f40078fa8a370facd43021a1c0481a86cbb304346504aa673257cecad73c5747",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.49998,
+        "prob_up_raw": 0.4998,
+        "signal": "HOLD",
+        "target_date": "2026-12-19",
+        "vol_forecast": null
+      },
+      "prev_hash": "cfc13a8e8665090a827eecaef2cdff373e622c8be18cfb0f80e49ee245c29b56",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "RELIANCE.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "2f458b65aa2ebc450c7ca11125ac25f0bba2f07d2bb6a7f9373cad4a025913be",
+      "id": "res_RELIANCE.NS_2026-12-18_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "actual_close": 1235.0,
+        "actual_date": "2026-12-21",
+        "hit": true,
+        "inside_band": true,
+        "prediction_id": "pred_RELIANCE.NS_2026-12-18_h1",
+        "realized_5d_vol": null
+      },
+      "prev_hash": "9584ba4e489fdbaf3bdfee72c21901d90fd834bcaac62dff50bb489596e33322",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "resolution.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "TCS.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "beea7ca9cc14ff0e99cb87fde372ad071578e9bd2a4d3ca01704059e67aecc97",
+      "id": "pred_TCS.NS_2026-12-18_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "as_of_date": "2026-12-18",
+        "asset": "TCS.NS",
+        "band_80_high": 2595.2453,
+        "band_80_low": 2456.8121,
+        "band_multiplier": 1.2816,
+        "base_close": 2540.0,
+        "direction": "UP",
+        "features_hash": "ab54a7eff3c1426e4cdff1c540b9af09ea7d6fa0a18b6a91dbe0fec313983ab6",
+        "horizon": "1d",
+        "lambda": 0.09,
+        "model_versions": {
+          "dir_1d": "dir-1d@0.1.0-pre-gate",
+          "gru_price": "gru-price@0.1.0-pre-gate"
+        },
+        "prob_up_final": 0.5119,
+        "prob_up_raw": 0.6322,
+        "signal": "HOLD",
+        "target_date": "2026-12-19",
+        "vol_forecast": null
+      },
+      "prev_hash": "2f458b65aa2ebc450c7ca11125ac25f0bba2f07d2bb6a7f9373cad4a025913be",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "prediction.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    },
+    {
+      "asset": "TCS.NS",
+      "code_commit": "fa92471",
+      "component": "engine.seed_readonly",
+      "config_hash": "31eb8458dc83e7da820b0e14e1b0713bddf42e3d88e2812da99193145bc98130",
+      "hash": "bcec0e5ff9ece08bb64f996c51177e8990c2e787b8499e9213e13e86d2929ce6",
+      "id": "res_TCS.NS_2026-12-18_h1",
+      "market": "india",
+      "model_version": "dir-1d@0.1.0-pre-gate",
+      "payload": {
+        "actual_close": 2509.3,
+        "actual_date": "2026-12-21",
+        "hit": false,
+        "inside_band": true,
+        "prediction_id": "pred_TCS.NS_2026-12-18_h1",
+        "realized_5d_vol": null
+      },
+      "prev_hash": "beea7ca9cc14ff0e99cb87fde372ad071578e9bd2a4d3ca01704059e67aecc97",
+      "run_id": "run_seed_2026-12-21_01",
+      "schema": "resolution.v1",
+      "ts": "2026-12-21T09:42:00Z"
+    }
+  ],
+  "alerts": []
+}

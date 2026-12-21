@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "environment": "test",
+  "updated_at": "2026-12-21T09:50:20Z",
+  "last_heartbeat": {
+    "id": "hb_run_engine_20261221T094955Z",
+    "job": "engine_daily_shadow",
+    "status": "ok",
+    "ts": "2026-12-21T09:50:20Z"
+  },
+  "last_anchor": {
+    "method": "signed_git_tag_mirror",
+    "fallback_reason": "ots_cli_not_installed",
+    "mirror_repo": "D:\\Projects\\vitta-hash-mirror-test",
+    "mirror_commit": "14f7976461ec",
+    "tag": "anchor/2026-12-21",
+    "anchor_file": "anchors/2026-12-21.json",
+    "date_utc": "2026-12-21",
+    "chain_heads": {
+      "alerts": "0000000000000000000000000000000000000000000000000000000000000000",
+      "journal": "4f2bb157b74e2655af6135962416d44224532b7c132891ccd8950ec934126036",
+      "ledger": "bcec0e5ff9ece08bb64f996c51177e8990c2e787b8499e9213e13e86d2929ce6"
+    },
+    "status": "ok"
+  },
+  "chain_heads": {
+    "alerts": "0000000000000000000000000000000000000000000000000000000000000000",
+    "journal": "4f2bb157b74e2655af6135962416d44224532b7c132891ccd8950ec934126036",
+    "ledger": "bcec0e5ff9ece08bb64f996c51177e8990c2e787b8499e9213e13e86d2929ce6"
+  },
+  "health": {
+    "vault_integrity": "ok",
+    "daily_engine": "shadow_running"
+  }
+}

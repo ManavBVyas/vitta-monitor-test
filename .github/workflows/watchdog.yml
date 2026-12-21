@@ -1,0 +1,36 @@
+name: Vitta Monitor Heartbeat Watchdog
+
+on:
+  schedule:
+    # Checks every 4 hours independently of the Engine
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+
+jobs:
+  check-heartbeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Fetch Vault status.json (read-only)
+        env:
+          VAULT_READ_TOKEN: ${{ secrets.VAULT_READ_TOKEN }}
+          VAULT_REPO: ManavBVyas/vitta-vault-test
+        run: |
+          if [ -n "$VAULT_READ_TOKEN" ]; then
+            curl -sfL -H "Authorization: Bearer $VAULT_READ_TOKEN" \
+              "https://raw.githubusercontent.com/${VAULT_REPO}/main/status.json" -o status.json
+          else
+            cp public/data/status.json status.json
+          fi
+      - name: Run heartbeat watchdog (>26h stale = FAIL + alert)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python watchdog/check_heartbeat.py --status status.json --max-age-hours 26
