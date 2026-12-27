@@ -43,8 +43,8 @@ function renderHealth() {
     </div>
     <div class="card">
       <h3>Recent Daily Runs</h3>
-      <table><thead><tr><th>Date (UTC)</th><th>Run ID</th><th>Snapshots</th><th>News</th><th>Preds</th><th>Resolutions</th><th>Errors</th></tr></thead>
-      <tbody>${BUNDLE.daily_metrics.map(d => `<tr><td class="mono">${esc(d.date_utc)}</td><td class="mono">${esc(d.run_id)}</td><td>${d.snapshots_saved}</td><td>${d.news_logged}</td><td>${d.predictions_new}</td><td>${d.resolutions_new}</td><td>${d.errors}</td></tr>`).join('')}</tbody></table>
+      <div class="table-wrap"><table><thead><tr><th>Date (UTC)</th><th>Run ID</th><th>Snapshots</th><th>News</th><th>Preds</th><th>Resolutions</th><th>Errors</th></tr></thead>
+      <tbody>${BUNDLE.daily_metrics.map(d => `<tr><td class="mono">${esc(d.date_utc)}</td><td class="mono">${esc(d.run_id)}</td><td>${d.snapshots_saved}</td><td>${d.news_logged}</td><td>${d.predictions_new}</td><td>${d.resolutions_new}</td><td>${d.errors}</td></tr>`).join('')}</tbody></table></div>
     </div>`;
 }
 
@@ -64,11 +64,11 @@ function renderModels() {
   return `
     <div class="card" style="margin-bottom:16px">
       <h3>Champion &amp; Challenger Registry</h3>
-      <table><thead><tr><th>Model</th><th>Status</th><th>SHA-256</th><th>Previous</th><th>Promoted</th><th>Decision ID</th></tr></thead><tbody>${rows || '<tr><td colspan="6">No models registered yet.</td></tr>'}</tbody></table>
+      <div class="table-wrap"><table><thead><tr><th>Model</th><th>Status</th><th>SHA-256</th><th>Previous</th><th>Promoted</th><th>Decision ID</th></tr></thead><tbody>${rows || '<tr><td colspan="6">No models registered yet.</td></tr>'}</tbody></table></div>
     </div>
     <div class="card">
       <h3>Gate Decisions</h3>
-      <table><thead><tr><th>Decision ID</th><th>Candidate</th><th>Verdict</th><th>Reasons</th></tr></thead><tbody>${decRows || '<tr><td colspan="4">No decisions logged yet.</td></tr>'}</tbody></table>
+      <div class="table-wrap"><table><thead><tr><th>Decision ID</th><th>Candidate</th><th>Verdict</th><th>Reasons</th></tr></thead><tbody>${decRows || '<tr><td colspan="4">No decisions logged yet.</td></tr>'}</tbody></table></div>
     </div>`;
 }
 
@@ -85,8 +85,8 @@ function renderLedger() {
     </div>
     <div class="card">
       <h3>Recent Ledger Records</h3>
-      <table><thead><tr><th>Schema</th><th>Asset</th><th>ID</th><th>Key Detail</th></tr></thead>
-      <tbody>${BUNDLE.ledger.slice(0, 40).map(r => `<tr><td class="mono">${esc(r.schema)}</td><td class="mono">${esc(r.asset || '—')}</td><td class="mono">${esc(r.id)}</td><td class="mono">${r.schema === 'prediction.v1' ? `p=${r.payload.prob_up_final} sig=${r.payload.signal} as_of=${r.payload.as_of_date}` : `actual=${r.payload.actual_close} hit=${r.payload.hit}`}</td></tr>`).join('')}</tbody></table>
+      <div class="table-wrap"><table><thead><tr><th>Schema</th><th>Asset</th><th>ID</th><th>Key Detail</th></tr></thead>
+      <tbody>${BUNDLE.ledger.slice(0, 40).map(r => `<tr><td class="mono">${esc(r.schema)}</td><td class="mono">${esc(r.asset || '—')}</td><td class="mono">${esc(r.id)}</td><td class="mono">${r.schema === 'prediction.v1' ? `p=${r.payload.prob_up_final} sig=${r.payload.signal} as_of=${r.payload.as_of_date}` : `actual=${r.payload.actual_close} hit=${r.payload.hit}`}</td></tr>`).join('')}</tbody></table></div>
     </div>`;
 }
 
@@ -104,11 +104,11 @@ function renderVolatility() {
 
 function renderDrift() {
   const flags = BUNDLE.journal.filter(r => r.schema === 'drift_flag.v1');
-  return `<div class="card"><h3>Drift &amp; Fallback Status</h3>${flags.length === 0 ? '<p class="sub">No active drift flags. Default policy: direction HOLD (p=0.50), shadow vol-20d / promoted baseline.</p>' : `<table><thead><tr><th>Asset</th><th>Metric</th><th>Action</th></tr></thead><tbody>${flags.map(f => `<tr><td>${esc(f.asset)}</td><td>${esc(f.payload.metric)}</td><td>${esc(f.payload.action)}</td></tr>`).join('')}</tbody></table>`}</div>`;
+  return `<div class="card"><h3>Drift &amp; Fallback Status</h3>${flags.length === 0 ? '<p class="sub">No active drift flags. Default policy: direction HOLD (p=0.50), shadow vol-20d / promoted baseline.</p>' : `<div class="table-wrap"><table><thead><tr><th>Asset</th><th>Metric</th><th>Action</th></tr></thead><tbody>${flags.map(f => `<tr><td>${esc(f.asset)}</td><td>${esc(f.payload.metric)}</td><td>${esc(f.payload.action)}</td></tr>`).join('')}</tbody></table></div>`}</div>`;
 }
 
 function renderAlerts() {
-  return `<div class="card"><h3>Fast Lane Alerts (${BUNDLE.alerts.length})</h3>${BUNDLE.alerts.length === 0 ? '<p class="sub">No fast-lane alerts yet (Fast Lane starts in Phase 7).</p>' : `<table><thead><tr><th>Time</th><th>Asset</th><th>Trigger</th><th>Severity</th></tr></thead><tbody>${BUNDLE.alerts.map(a => `<tr><td class="mono">${esc(a.ts)}</td><td>${esc(a.asset)}</td><td>${esc(a.payload.trigger)}</td><td>${esc(a.payload.severity)}</td></tr>`).join('')}</tbody></table>`}</div>`;
+  return `<div class="card"><h3>Fast Lane Alerts (${BUNDLE.alerts.length})</h3>${BUNDLE.alerts.length === 0 ? '<p class="sub">No fast-lane alerts yet (Fast Lane starts in Phase 7).</p>' : `<div class="table-wrap"><table><thead><tr><th>Time</th><th>Asset</th><th>Trigger</th><th>Severity</th></tr></thead><tbody>${BUNDLE.alerts.map(a => `<tr><td class="mono">${esc(a.ts)}</td><td>${esc(a.asset)}</td><td>${esc(a.payload.trigger)}</td><td>${esc(a.payload.severity)}</td></tr>`).join('')}</tbody></table></div>`}</div>`;
 }
 
 function renderIntegrity() {
@@ -117,8 +117,8 @@ function renderIntegrity() {
     <div class="card" style="margin-bottom:16px">
       <h3>Chain Heads (manifest.json)</h3>
       <div class="sub mono" style="margin-bottom:10px">config_hash: ${esc(BUNDLE.manifest.config_hash)}</div>
-      <table><thead><tr><th>Chain</th><th>Head Hash</th></tr></thead>
-      <tbody>${Object.entries(heads).map(([k, v]) => `<tr><td class="mono">${esc(k)}</td><td class="mono">${esc(v)}</td></tr>`).join('')}</tbody></table>
+      <div class="table-wrap"><table><thead><tr><th>Chain</th><th>Head Hash</th></tr></thead>
+      <tbody>${Object.entries(heads).map(([k, v]) => `<tr><td class="mono">${esc(k)}</td><td class="mono">${esc(v)}</td></tr>`).join('')}</tbody></table></div>
     </div>`;
 }
 
@@ -132,8 +132,8 @@ function renderActivity() {
         <select id="act-filter">${schemas.map(s => `<option value="${esc(s)}" ${s === ACTIVITY_FILTER ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
         <span class="sub">${rows.length} records</span>
       </div>
-      <table><thead><tr><th>UTC Time</th><th>Schema</th><th>Asset</th><th>ID</th></tr></thead>
-      <tbody>${rows.slice(0, 80).map(r => `<tr><td class="mono">${esc(r.ts)}</td><td class="mono">${esc(r.schema)}</td><td class="mono">${esc(r.asset || '—')}</td><td class="mono">${esc(r.id)}</td></tr>`).join('')}</tbody></table>
+      <div class="table-wrap"><table><thead><tr><th>UTC Time</th><th>Schema</th><th>Asset</th><th>ID</th></tr></thead>
+      <tbody>${rows.slice(0, 80).map(r => `<tr><td class="mono">${esc(r.ts)}</td><td class="mono">${esc(r.schema)}</td><td class="mono">${esc(r.asset || '—')}</td><td class="mono">${esc(r.id)}</td></tr>`).join('')}</tbody></table></div>
     </div>`;
 }
 
