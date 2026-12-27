@@ -21,8 +21,11 @@ python -m unittest discover -s tests -v
 python -m http.server 8090 --directory public
 ```
 
-## Watchdog Alerts
-Configure optional repository secrets in GitHub Actions:
-- `NTFY_TOPIC` (e.g. `https://ntfy.sh/your-private-topic`)
-- `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`
-- `VAULT_READ_TOKEN` (read-only token if `vitta-vault-test` is private)
+## Watchdog Alerts & Token Hygiene
+Configure repository secrets in GitHub Actions:
+- `NTFY_TOPIC` (rotate to a random 32+ char topic URL — never commit the topic name to git)
+- `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` (optional)
+- `VAULT_READ_TOKEN` — fine-grained PAT, **read-only Contents** scoped ONLY to `ManavBVyas/vitta-vault-test`.
+  - **Current expiry date:** `2027-01-20` (rotate before expiry, max 90 days lifetime).
+
+Watchdog state (`watchdog/state.json`) tracks active alert fingerprints for 24h cooldown, single 3-day (72h) escalation, and recovery notices.

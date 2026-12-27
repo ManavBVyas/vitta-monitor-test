@@ -53,7 +53,9 @@ function renderModels() {
   const keys = Object.keys(models);
   const rows = keys.map(k => {
     const m = models[k];
-    return `<tr><td><strong>${esc(k)}@${esc(m.champion)}</strong></td><td class="mono">${esc((m.model_sha256 || '').slice(0, 14))}…</td><td class="mono">${esc(m.previous_champion || 'none')}</td><td class="mono">${esc(m.promoted_at)}</td><td class="mono">${esc(m.decision_id)}</td></tr>`;
+    const st = m.status || 'champion';
+    const cls = st === 'champion' ? 'ok' : (st === 'challenger' ? 'warn' : '');
+    return `<tr><td><strong>${esc(k)}@${esc(m.champion)}</strong></td><td><span class="pill ${cls}">${esc(st)}</span></td><td class="mono">${esc((m.model_sha256 || '').slice(0, 14))}…</td><td class="mono">${esc(m.previous_champion || 'none')}</td><td class="mono">${esc(m.promoted_at)}</td><td class="mono">${esc(m.decision_id)}</td></tr>`;
   }).join('');
   const decRows = BUNDLE.decisions.map(d => {
     const cls = d.decision === 'PROMOTE' ? 'ok' : 'warn';
@@ -61,8 +63,8 @@ function renderModels() {
   }).join('');
   return `
     <div class="card" style="margin-bottom:16px">
-      <h3>Champion Registry</h3>
-      <table><thead><tr><th>Model</th><th>SHA-256</th><th>Previous</th><th>Promoted</th><th>Decision ID</th></tr></thead><tbody>${rows || '<tr><td colspan="5">No champions registered yet.</td></tr>'}</tbody></table>
+      <h3>Champion &amp; Challenger Registry</h3>
+      <table><thead><tr><th>Model</th><th>Status</th><th>SHA-256</th><th>Previous</th><th>Promoted</th><th>Decision ID</th></tr></thead><tbody>${rows || '<tr><td colspan="6">No models registered yet.</td></tr>'}</tbody></table>
     </div>
     <div class="card">
       <h3>Gate Decisions</h3>

@@ -153,9 +153,9 @@ function refreshFromVault() {
 
   // 6. Models tab
   const mod = ensureSheet_(ss, 'Models');
-  const modRows = [['Model ID', 'Champion', 'Previous', 'SHA-256 (prefix)', 'Decision ID', 'Promoted At']];
+  const modRows = [['Model ID', 'Status', 'Champion', 'Previous', 'SHA-256 (prefix)', 'Decision ID', 'Promoted At']];
   Object.entries(registry.models || {}).forEach(([id, m]) => {
-    modRows.push([id, m.champion, m.previous_champion || 'none', (m.model_sha256 || '').slice(0, 16), m.decision_id, m.promoted_at]);
+    modRows.push([id, m.status || 'champion', m.champion, m.previous_champion || 'none', (m.model_sha256 || '').slice(0, 16), m.decision_id, m.promoted_at]);
   });
   writeTable_(mod, modRows);
 
