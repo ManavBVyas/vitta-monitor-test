@@ -48,6 +48,14 @@ function ensureSheet_(ss, name) {
   return ss.getSheetByName(name) || ss.insertSheet(name);
 }
 
+const TAB_GREEN = '#16a34a';  // healthy / high / OK
+const TAB_YELLOW = '#eab308'; // steady / neutral / pending
+const TAB_RED = '#dc2626';    // stale / low / alert / error
+
+function setTabColor_(sheet, color) {
+  sheet.setTabColor(color);
+}
+
 function writeTable_(sheet, rows) {
   sheet.clearContents();
   if (!rows.length) return;
@@ -103,6 +111,13 @@ function refreshFromVault() {
   const statusCell = dash.getRange(2, 11, Math.max(1, dashRows.length - 1), 1);
   statusCell.setBackground(isStale ? '#fee2e2' : '#e6f4f1');
   statusCell.setFontColor(isStale ? '#b91c1c' : '#00685f');
+  const sigRange = dash.getRange(2, 5, Math.max(1, dashRows.length - 1), 1);
+  dash.setConditionalFormatRules([
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('BUY').setBackground('#d1fae5').setFontColor('#065f46').setRanges([sigRange]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('SELL').setBackground('#fee2e2').setFontColor('#991b1b').setRanges([sigRange]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('HOLD').setBackground('#fef9c3').setFontColor('#854d0e').setRanges([sigRange]).build(),
+  ]);
+  setTabColor_(dash, isStale ? TAB_RED : TAB_GREEN);
 
   // 2. Price and Bands tab
   const pb = ensureSheet_(ss, 'Price and Bands');
@@ -112,6 +127,7 @@ function refreshFromVault() {
     pbRows.push([r.asset, p.as_of_date, p.base_close, p.band_80_low, p.band_80_high, p.vol_forecast]);
   });
   writeTable_(pb, pbRows);
+  setTabColor_(pb, Object.keys(latestPred).length > 0 ? TAB_GREEN : TAB_RED);
 
   // 3. Performance tab
   const perf = ensureSheet_(ss, 'Performance');
@@ -124,6 +140,7 @@ function refreshFromVault() {
     ['Live Hit Rate (1d)', resRows.length >= 100 ? (hits / resRows.length) : 'HIDDEN (N < 100)', 'Minimum sample gate'],
     ['Heartbeat Age (hours)', Number.isFinite(ageHours) ? Number(ageHours.toFixed(2)) : 'MISSING', isStale ? 'STALE (>26h)' : 'HEALTHY'],
   ]);
+  setTabColor_(perf, isStale ? TAB_RED : (resRows.length >= 100 ? TAB_GREEN : TAB_YELLOW));
 
   // 4. Ledger tab with conditional formatting (HIT green / MISS red)
   const led = ensureSheet_(ss, 'Ledger');
@@ -142,6 +159,8 @@ function refreshFromVault() {
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('HIT').setBackground('#d1fae5').setFontColor('#065f46').setRanges([hitRange]).build(),
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('MISS').setBackground('#fee2e2').setFontColor('#991b1b').setRanges([hitRange]).build(),
   ]);
+  const hitRate = resRows.length > 0 ? hits / resRows.length : null;
+  setTabColor_(led, hitRate === null ? TAB_YELLOW : (hitRate >= 0.55 ? TAB_GREEN : (hitRate < 0.45 ? TAB_RED : TAB_YELLOW)));
 
   // 5. Alerts tab
   const al = ensureSheet_(ss, 'Alerts');
@@ -150,14 +169,19 @@ function refreshFromVault() {
     alRows.push([a.ts, a.asset, a.payload.trigger, a.payload.severity, a.payload.price_at_alert]);
   });
   writeTable_(al, alRows);
+  const hasHighAlert = alerts.some(a => /high|critical|severe/i.test(String(a.payload.severity || '')));
+  setTabColor_(al, alerts.length === 0 ? TAB_GREEN : (hasHighAlert ? TAB_RED : TAB_YELLOW));
 
   // 6. Models tab
   const mod = ensureSheet_(ss, 'Models');
   const modRows = [['Model ID', 'Status', 'Champion', 'Previous', 'SHA-256 (prefix)', 'Decision ID', 'Promoted At']];
-  Object.entries(registry.models || {}).forEach(([id, m]) => {
+  const modelEntries = Object.entries(registry.models || {});
+  modelEntries.forEach(([id, m]) => {
     modRows.push([id, m.status || 'champion', m.champion, m.previous_champion || 'none', (m.model_sha256 || '').slice(0, 16), m.decision_id, m.promoted_at]);
   });
   writeTable_(mod, modRows);
+  const hasChampion = modelEntries.some(([, m]) => (m.status || 'champion') === 'champion');
+  setTabColor_(mod, hasChampion ? TAB_GREEN : TAB_RED);
 
   // 7. Journal Summary tab
   const jsum = ensureSheet_(ss, 'Journal Summary');
@@ -172,6 +196,9 @@ function refreshFromVault() {
     jRows.push([d, s, counts[k]]);
   });
   writeTable_(jsum, jRows);
+  const hasErr = journal.some(r => r.schema === 'error.v1');
+  const hasCorr = journal.some(r => r.schema === 'correction.v1');
+  setTabColor_(jsum, hasErr ? TAB_RED : (hasCorr ? TAB_YELLOW : TAB_GREEN));
 }
 
 function installHourlyTrigger() {
