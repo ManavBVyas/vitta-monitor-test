@@ -5,6 +5,12 @@ on:
     # Checks every 4 hours independently of the Engine
     - cron: "0 */4 * * *"
   workflow_dispatch:
+    inputs:
+      send_test_alert:
+        description: "Send a one-off Telegram test alert (does not modify cooldown state)"
+        type: boolean
+        required: false
+        default: false
 
 jobs:
   check-heartbeat:
@@ -44,3 +50,11 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python watchdog/check_heartbeat.py --status status.json --max-age-hours 26
+      - name: Send optional test alert
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.send_test_alert == true }}
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python -c "import json, watchdog.check_heartbeat as w; print(json.dumps(w.dispatch_alerts('TEST ALERT: Vitta Monitor Telegram notifications are working.', title='Vitta Monitor Test'), indent=2))"
