@@ -170,7 +170,14 @@ def dispatch_alerts(message: str, title: str = "Vitta Monitor Alert", priority: 
                 json={"chat_id": tg_chat, "text": message},
                 timeout=10,
             )
-            results["telegram"] = f"sent:{r.status_code}"
+            if r.status_code == 200:
+                results["telegram"] = "sent:200"
+            else:
+                try:
+                    desc = r.json().get("description", "")
+                except Exception:
+                    desc = ""
+                results["telegram"] = f"sent:{r.status_code}" + (f" ({desc})" if desc else "")
         except Exception as exc:
             results["telegram"] = f"error:{exc}"
     else:
