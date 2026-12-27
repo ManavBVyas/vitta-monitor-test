@@ -46,7 +46,7 @@ jobs:
       - name: Run heartbeat watchdog (>26h stale = FAIL + alert)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.TELEGRAM_BOT_SECRET }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python watchdog/check_heartbeat.py --status status.json --max-age-hours 26
@@ -54,7 +54,7 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.send_test_alert == true }}
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.TELEGRAM_BOT_SECRET }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python -c "import json, watchdog.check_heartbeat as w; print(json.dumps(w.dispatch_alerts('TEST ALERT: Vitta Monitor Telegram notifications are working.', title='Vitta Monitor Test'), indent=2))"
