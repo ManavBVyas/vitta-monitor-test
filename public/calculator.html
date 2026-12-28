@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vitta — Research Calculator</title>
+<meta name="claude:search" content="A calculator for Vitta prediction logs. Load a ledger or tracker JSON file to see hit rate with confidence intervals, log-loss, Brier score, AUC, 80% band coverage and calibration by market and symbol, plus a luck check and a price band calculator. Looks like a quiet research notebook with interval plots.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F6FA;
+  --card:#FFFFFF;
+  --fg:#0B1C30;
+  --mut:#475569;
+  --line:rgba(203,213,225,0.75);
+  --acc:#00685F;
+  --acc-soft:#E0F7F4;
+  --sec:#4648D4;
+  --sec-soft:#EEF0FF;
+  --good:#047857;
+  --good-soft:#D1FAE5;
+  --bad:#BF0715;
+  --bad-soft:#FFDAD6;
+  --warn:#B45309;
+  --warn-soft:#FEF3C7;
+  --soft:#EFF2F8;
+  --shadow:0 4px 20px -2px rgba(11,28,48,0.05);
+  --shadow-hover:0 10px 28px -6px rgba(11,28,48,0.09);
+  --font-display:"Wix Madefor Display",system-ui,sans-serif;
+  --font-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"Spline Sans Mono",ui-monospace,Consolas,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1420;--card:#111D2C;--fg:#E6EDF3;--mut:#94A3B8;--line:rgba(51,65,85,0.8);
+    --acc:#2DD4BF;--acc-soft:rgba(45,212,191,0.12);--sec:#818CF8;--sec-soft:rgba(129,140,248,0.14);
+    --good:#34D399;--good-soft:rgba(52,211,153,0.12);--bad:#F87171;--bad-soft:rgba(248,113,113,0.12);
+    --warn:#FBBF24;--warn-soft:rgba(251,191,36,0.12);--soft:#172436;
+    --shadow:0 4px 24px -2px rgba(0,0,0,0.35);--shadow-hover:0 12px 32px -6px rgba(0,0,0,0.45);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1420;--card:#111D2C;--fg:#E6EDF3;--mut:#94A3B8;--line:rgba(51,65,85,0.8);
+  --acc:#2DD4BF;--acc-soft:rgba(45,212,191,0.12);--sec:#818CF8;--sec-soft:rgba(129,140,248,0.14);
+  --good:#34D399;--good-soft:rgba(52,211,153,0.12);--bad:#F87171;--bad-soft:rgba(248,113,113,0.12);
+  --warn:#FBBF24;--warn-soft:rgba(251,191,36,0.12);--soft:#172436;
+  --shadow:0 4px 24px -2px rgba(0,0,0,0.35);--shadow-hover:0 12px 32px -6px rgba(0,0,0,0.45);
+}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 12px -4px rgba(11,28,48,0.06)}
+.topbar-in{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#00685F 0%,#4648D4 100%);display:grid;place-items:center;color:#fff;font:700 15px/1 var(--font-display);box-shadow:0 4px 12px -2px rgba(0,104,95,0.35)}
+.brand-name{font:700 18px/1 var(--font-display);letter-spacing:-0.02em}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block;animation:vittaPulse 2.2s ease-in-out infinite}
+.pill-tag{font:600 10px/1 var(--font-mono);letter-spacing:0.04em;padding:5px 10px;border-radius:999px;background:var(--sec-soft);color:var(--sec);text-transform:uppercase;white-space:nowrap}
+.theme-btn{border:1px solid var(--line);background:var(--soft);color:var(--fg);border-radius:999px;padding:6px 12px;font:600 12px/1 var(--font-body);cursor:pointer;transition:background .15s ease,transform .15s ease}
+.theme-btn:hover{transform:translateY(-1px)}
+@keyframes vittaPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.88)}}
+@keyframes vittaRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+main{max-width:1040px;margin:0 auto;padding:24px 20px 56px}
+.hero{margin-bottom:20px;animation:vittaRise 340ms cubic-bezier(.2,0,0,1) both}
+h1{font:700 28px/1.18 var(--font-display);letter-spacing:-0.025em;margin:0 0 6px}
+h2{font:600 16px/1.3 var(--font-display);letter-spacing:-0.01em;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+p.sub{color:var(--mut);margin:0;max-width:66ch;font-size:14.5px}
+nav{display:inline-flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin:18px 0 20px;box-shadow:var(--shadow);overflow-x:auto;max-width:100%}
+nav button{background:none;border:0;color:var(--mut);font:600 13.5px/1 var(--font-body);padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .16s ease,color .16s ease}
+nav button:hover{color:var(--fg);background:var(--soft)}
+nav button[aria-selected="true"]{color:#fff;background:var(--acc)}
+:root[data-theme="dark"] nav button[aria-selected="true"]{color:#0B1420}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tab{display:none}.tab.on{display:block;animation:vittaRise 280ms cubic-bezier(.2,0,0,1) both}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:10px 0}
+label{display:flex;flex-direction:column;gap:5px;font:500 12.5px/1.2 var(--font-body);color:var(--mut)}
+input,select,textarea{font:inherit;font-size:14px;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0;transition:border-color .15s ease,background .15s ease}
+input:focus,select:focus,textarea:focus{background:var(--card);border-color:var(--acc)}
+textarea{width:100%;min-height:82px;font:12.5px/1.45 var(--font-mono)}
+input[type="file"]{padding:7px 10px;background:var(--card)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:10px 20px;font:600 14px/1 var(--font-body);cursor:pointer;box-shadow:0 4px 12px -2px rgba(0,104,95,0.28);transition:transform 160ms ease,box-shadow 160ms ease,opacity 160ms ease}
+:root[data-theme="dark"] .btn{color:#0B1420}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px -4px rgba(0,104,95,0.35)}
+.chk{flex-direction:row;align-items:center;gap:8px;color:var(--fg);font-size:13.5px;background:var(--soft);padding:8px 12px;border-radius:12px;border:1px solid var(--line);cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--acc);margin:0}
+.msg{font-size:13.5px;color:var(--mut);margin:6px 0}.err{color:var(--bad);font-weight:500}
+dl.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+dl.k div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);transition:transform 180ms cubic-bezier(.2,0,0,1),box-shadow 180ms cubic-bezier(.2,0,0,1);min-width:0}
+dl.k div:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+dt{font:600 11.5px/1.2 var(--font-body);text-transform:uppercase;letter-spacing:0.05em;color:var(--mut);margin-bottom:6px}
+dd{margin:0;font:700 26px/1.25 var(--font-display);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+dd small{display:block;font:400 12.5px/1.4 var(--font-body);color:var(--mut);margin-top:6px}
+.rng{position:relative;height:26px;margin:10px 0 4px}
+.rng .tr{position:absolute;left:0;right:0;top:10px;height:3px;background:var(--line);border-radius:99px}
+.rng .ci{position:absolute;top:6px;height:11px;background:var(--acc);opacity:.28;border-radius:99px}
+.rng .pt{position:absolute;top:3px;width:5px;height:17px;margin-left:-2.5px;background:var(--acc);border-radius:3px}
+.rng .mk{position:absolute;top:0;height:22px;border-left:2px dashed var(--sec);text-decoration:none}
+.rng .mk span{position:absolute;top:22px;left:4px;font:500 10.5px var(--font-mono);color:var(--mut);white-space:nowrap}
+ul.v{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+ul.v li{margin:0;padding:11px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sec);font-size:14px;max-width:none;box-shadow:var(--shadow)}
+ul.v li.good{border-left-color:var(--good);background:var(--good-soft)}
+ul.v li.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+ul.v li.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums;min-width:520px}
+th,td{text-align:right;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--soft)}
+th:first-child,td:first-child{text-align:left;font-family:var(--font-mono);font-size:12.5px}
+th{color:var(--mut);font:600 11px/1.2 var(--font-body);text-transform:uppercase;letter-spacing:0.05em;background:var(--soft)}
+.out{border:1px solid var(--line);border-left:4px solid var(--acc);background:var(--acc-soft);border-radius:14px;padding:12px 16px;margin:14px 0;font-weight:600;max-width:72ch}
+footer{max-width:1040px;margin:0 auto;padding:0 20px 32px;text-align:center;color:var(--mut);font-size:12px}
+@media (max-width:640px){
+  .topbar-in{padding:10px 14px}
+  main{padding:16px 12px 40px}
+  .panel{padding:16px;border-radius:18px}
+  h1{font-size:23px}
+  dl.k{grid-template-columns:1fr}
+  nav{display:flex;width:100%;border-radius:14px}
+  nav button{padding:9px 12px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.live-dot,.tab.on,.hero{animation:none!important}dl.k div,.btn{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">V</span>
+      <span class="brand-name">Vitta</span>
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="pill-tag">Research Calculator · Local Only</span>
+    </div>
+    <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<main>
+<div class="hero">
+  <h1>Quantitative Log Calculator</h1>
+  <p class="sub">Load a Vitta log and get the numbers that matter, with honest Wilson confidence intervals. Everything runs 100% locally in this page — your file is never uploaded.</p>
+</div>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="t1">Log metrics</button>
+<button role="tab" aria-selected="false" data-t="t2">Is it luck?</button>
+<button role="tab" aria-selected="false" data-t="t3">Price band</button>
+</nav>
+
+<section class="tab on" id="t1">
+<div class="panel">
+<div class="row">
+<label>Log file (JSON)<input type="file" id="file" accept=".json,application/json"></label>
+</div>
+<label>Or paste the JSON<textarea id="paste" placeholder="Paste a prediction log, tracker-all.json, or prediction_ledger.json"></textarea></label>
+<div class="row"><button class="btn" id="load">Calculate</button><span class="msg" id="status">No data loaded yet.</span></div>
+</div>
+<div id="app" hidden>
+<div class="panel">
+<div class="row">
+<label>Rows<select id="fSrc"><option value="all">All</option><option value="live">Live only</option><option value="audit">Walk-forward audit only</option></select></label>
+<label>Market<select id="fMkt"><option value="">All</option></select></label>
+<label>Symbol<select id="fSym"><option value="">All</option></select></label>
+<label>From<input type="date" id="fFrom"></label>
+<label>To<input type="date" id="fTo"></label>
+</div>
+<div class="row">
+<label class="chk"><input type="checkbox" id="xPre" checked>Leave out live India rows on or before 2026-12-27 (partial-bar bug)</label>
+<label class="chk"><input type="checkbox" id="xLate" checked>Leave out rows locked after the target period opened</label>
+</div>
+</div>
+<dl class="k" id="kpis"></dl>
+<h2>What this means</h2>
+<ul class="v" id="verdict"></ul>
+<h2>By market</h2><div class="tw" id="byMkt"></div>
+<h2>By symbol</h2><div class="tw" id="bySym"></div>
+<h2>Calibration</h2>
+<p class="msg">If probabilities are honest, the share of UP days in each bucket matches the bucket’s probability.</p>
+<div class="tw" id="cal"></div>
+</div>
+</section>
+
+<section class="tab" id="t2">
+<div class="panel">
+<p class="sub">Enter how many predictions were right. This checks whether a hit rate could just be luck, and how many resolved rows you would need to see a real edge.</p>
+<div class="row" style="margin-top:14px">
+<label>Correct<input type="number" id="lk" min="0" value="52"></label>
+<label>Total resolved<input type="number" id="ln" min="1" value="100"></label>
+<label>Chance level (%)<input type="number" id="lp" min="1" max="99" value="50" step="0.5"></label>
+</div>
+</div>
+<div id="luck"></div>
+</section>
+
+<section class="tab" id="t3">
+<div class="panel">
+<p class="sub">Turn a volatility forecast into a price range. Use the multiplier from your Lab report (1.28 is the plain Gaussian value; the empirical value was about 1.69 overall).</p>
+<div class="row" style="margin-top:14px">
+<label>Last close<input type="number" id="bp" value="100" step="any"></label>
+<label>Daily volatility (%)<input type="number" id="bv" value="2" step="0.1"></label>
+<label>Days ahead<input type="number" id="bh" value="5" min="1"></label>
+<label>Multiplier<input type="number" id="bm" value="1.69" step="0.01"></label>
+</div>
+</div>
+<div id="band"></div>
+</section>
+</main>
+<footer>Vitta — Luminous Quantitative Research · Runs 100% locally in your browser · Research &amp; engineering only; not financial advice.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const PRE="2026-12-27";
+let ALL=[];
+const pc=(x,d=1)=>isFinite(x)?(x*100).toFixed(d)+"%":"n/a";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function wilson(k,n){if(!n)return[NaN,NaN];const z=1.96,p=k/n,d=1+z*z/n,c=p+z*z/(2*n),a=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[(c-a)/d,(c+a)/d]}
+function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x))}
+const cdf=x=>0.5*(1+erf(x/Math.SQRT2));
+function norm(e,src){const h=e.hit_1d,ib=e.inside_band_80_1d,res=(typeof h==="boolean"||h===0||h===1);
+return{src,market:String(e.market||"").toLowerCase(),symbol:e.symbol||e.asset||"",date:e.predicted_on_date||e.as_of_date||"",
+p:typeof e.prob_up==="number"?e.prob_up:null,actual:e.actual_dir_1d,hit:res?!!h:null,
+band:(typeof ib==="boolean")?ib:((ib===0||ib===1)?!!ib:null),hc:!!e.high_conf,
+locked:typeof e.locked_before_target_open==="boolean"?e.locked_before_target_open:null}}
+function toRows(d){const out=[],add=(a,s)=>Array.isArray(a)&&a.forEach(e=>e&&out.push(norm(e,s)));
+if(Array.isArray(d))add(d,"all");else if(d&&typeof d==="object"){add(d.live_entries,"live");add(d.audit_entries,"audit");add(d.entries||d.rows||d.ledger||d.predictions,"all")}
+return out.filter(r=>r.symbol)}
+function fill(sel,vals){const cur=sel.value;sel.innerHTML='<option value="">All</option>'+vals.map(v=>`<option>${esc(v)}</option>`).join("");sel.value=vals.includes(cur)?cur:""}
+function parse(txt){try{const d=JSON.parse(txt);ALL=toRows(d);if(!ALL.length){$("status").innerHTML='<span class="err">No prediction rows found. Expected live_entries/audit_entries, or a list of entries with symbol and hit_1d.</span>';return}
+const live=ALL.filter(r=>r.src==="live").length,aud=ALL.filter(r=>r.src==="audit").length;
+$("status").textContent=`Loaded ${ALL.length} rows (${live} live, ${aud} audit, ${ALL.length-live-aud} other).`;
+fill($("fMkt"),[...new Set(ALL.map(r=>r.market).filter(Boolean))].sort());fill($("fSym"),[...new Set(ALL.map(r=>r.symbol))].sort());
+$("app").hidden=false;render()}catch(err){$("status").innerHTML='<span class="err">That isn’t valid JSON: '+esc(err.message)+'</span>'}}
+function filt(){const s=$("fSrc").value,m=$("fMkt").value,y=$("fSym").value,a=$("fFrom").value,b=$("fTo").value,xp=$("xPre").checked,xl=$("xLate").checked;
+return ALL.filter(r=>(s==="all"||(s==="live"?r.src!=="audit":r.src==="audit"))&&(!m||r.market===m)&&(!y||r.symbol===y)&&(!a||r.date>=a)&&(!b||r.date<=b)
+&&!(xp&&r.src!=="audit"&&r.market==="india"&&r.date&&r.date<=PRE)&&!(xl&&r.locked===false))}
+function auc(rs){const a=rs.map(r=>({p:r.p,y:r.actual==="UP"?1:0})).sort((x,y)=>x.p-y.p);let i=0,sum=0,np=0;
+while(i<a.length){let j=i;while(j<a.length&&a[j].p===a[i].p)j++;const rk=(i+j+1)/2;for(let t=i;t<j;t++)if(a[t].y){sum+=rk;np++}i=j}
+const nn=a.length-np;return np&&nn?(sum-np*(np+1)/2)/(np*nn):NaN}
+function stats(rs){const res=rs.filter(r=>r.hit!==null),n=res.length,k=res.filter(r=>r.hit).length,w=wilson(k,n);
+const up=n?res.filter(r=>r.actual==="UP").length/n:NaN;
+const wp=res.filter(r=>r.p!==null&&(r.actual==="UP"||r.actual==="DOWN")),m=wp.length;let ll=NaN,br=NaN;
+if(m){ll=0;br=0;wp.forEach(r=>{const y=r.actual==="UP"?1:0,p=Math.min(1-1e-6,Math.max(1e-6,r.p));ll-=y*Math.log(p)+(1-y)*Math.log(1-p);br+=(p-y)**2});ll/=m;br/=m}
+const bs=rs.filter(r=>r.band!==null),kb=bs.filter(r=>r.band).length;
+const hc=res.filter(r=>r.hc),khc=hc.filter(r=>r.hit).length;
+return{n,k,w,up,ll,br,auc:m>20?auc(wp):NaN,nb:bs.length,kb,wb:wilson(kb,bs.length),nhc:hc.length,khc}}
+function rng(lo,hi,pt,mk,mkl,a0,a1){const f=x=>Math.max(0,Math.min(100,(x-a0)/(a1-a0)*100));
+return`<div class="rng"><div class="tr"></div><i class="ci" style="left:${f(lo)}%;width:${Math.max(1,f(hi)-f(lo))}%"></i><b class="pt" style="left:${f(pt)}%"></b><u class="mk" style="left:${f(mk)}%"><span>${mkl}</span></u></div>`}
+function render(){const rs=filt(),S=stats(rs);
+const gate=rs.filter(r=>r.src!=="audit"&&r.hit!==null).length;
+const hitPlot=S.n?rng(S.w[0],S.w[1],S.k/S.n,0.5,"coin flip 50%",Math.min(.3,S.w[0]-.05),Math.max(.7,S.w[1]+.05)):"";
+const bandPlot=S.nb?rng(S.wb[0],S.wb[1],S.kb/S.nb,0.8,"target 80%",Math.min(.5,S.wb[0]-.05),1):"";
+$("kpis").innerHTML=[
+["Resolved predictions",S.n,`of ${rs.length} rows in view`],
+["Hit rate",S.n?pc(S.k/S.n):"n/a",S.n?`95% range ${pc(S.w[0])} to ${pc(S.w[1])}${hitPlot}`:"no resolved rows"],
+["Always-UP baseline",pc(S.up),"share of days that went up"],
+["Log-loss",isFinite(S.ll)?S.ll.toFixed(4):"n/a","a coin flip scores 0.6931; lower is better"],
+["Brier score",isFinite(S.br)?S.br.toFixed(4):"n/a","a coin flip scores 0.2500; lower is better"],
+["AUC",isFinite(S.auc)?S.auc.toFixed(3):"n/a","0.500 means no ranking skill"],
+["80% band coverage",S.nb?pc(S.kb/S.nb):"n/a",S.nb?`95% range ${pc(S.wb[0])} to ${pc(S.wb[1])} (${S.nb} rows)${bandPlot}`:"no band data"],
+["High-confidence hit rate",S.nhc?pc(S.khc/S.nhc):"n/a",`${S.nhc} high-confidence rows`],
+["Progress to 100 live resolved",`${gate} / 100`,"only live rows that pass the filters count"]
+].map(([a,b,c])=>`<div><dt>${a}</dt><dd>${b}<small>${c}</small></dd></div>`).join("");
+const v=[];
+if(S.n<30)v.push(`<li class="warn">Only ${S.n} resolved rows. That is too few to conclude anything yet.</li>`);
+else if(S.w[0]>0.5)v.push(`<li class="good">The hit rate’s 95% range sits above 50%. Check log-loss and each market before trusting it.</li>`);
+else if(S.w[1]<0.5)v.push(`<li class="bad">The hit rate’s 95% range sits below 50%, worse than guessing.</li>`);
+else v.push(`<li>The hit rate can’t be told apart from a coin flip at this sample size.</li>`);
+if(isFinite(S.ll)){if(S.ll>0.6951)v.push(`<li class="bad">Log-loss is worse than always saying 50%. The probabilities are more confident than the evidence supports.</li>`);else if(S.ll<0.6911)v.push(`<li class="good">Log-loss beats a 50% guess.</li>`);else v.push(`<li>Log-loss is about the same as a 50% guess.</li>`)}
+if(S.n&&isFinite(S.up)&&S.k/S.n<=S.up)v.push(`<li class="warn">The model doesn’t beat “always predict UP” here (${pc(S.k/S.n)} vs ${pc(S.up)}).</li>`);
+if(S.nb>=20){if(S.wb[0]>0.8)v.push(`<li class="warn">Bands cover more than 80% (95% range starts at ${pc(S.wb[0])}), so they are probably too wide.</li>`);else if(S.wb[1]<0.8)v.push(`<li class="bad">Bands cover less than 80% (95% range ends at ${pc(S.wb[1])}), so they are too narrow.</li>`);else v.push(`<li class="good">Band coverage is consistent with 80%.</li>`)}
+v.push(`<li class="warn">Stocks on the same day move together, so the real sample is smaller than the row count suggests.</li>`);
+$("verdict").innerHTML=v.join("");
+const grp=(key)=>{const g={};rs.forEach(r=>(g[r[key]||"unknown"]=g[r[key]||"unknown"]||[]).push(r));
+return`<table><tr><th>${key==="market"?"Market":"Symbol"}</th><th>Resolved</th><th>Hit rate</th><th>95% range</th><th>Always-UP</th><th>Log-loss</th><th>Band cover</th></tr>`+
+Object.keys(g).sort().map(k=>{const s=stats(g[k]);return`<tr><td>${esc(k)}</td><td>${s.n}</td><td>${s.n?pc(s.k/s.n):"n/a"}</td><td>${s.n?pc(s.w[0],0)+" to "+pc(s.w[1],0):"n/a"}</td><td>${pc(s.up)}</td><td>${isFinite(s.ll)?s.ll.toFixed(3):"n/a"}</td><td>${s.nb?pc(s.kb/s.nb,0):"n/a"}</td></tr>`}).join("")+"</table>"};
+$("byMkt").innerHTML=grp("market");$("bySym").innerHTML=grp("symbol");
+const E=[0,.4,.45,.5,.55,.6,1.0001],pr=rs.filter(r=>r.p!==null&&r.hit!==null);
+$("cal").innerHTML="<table><tr><th>Probability of UP</th><th>Rows</th><th>Actually went up</th><th>Prediction was right</th></tr>"+
+E.slice(0,-1).map((lo,i)=>{const hi=E[i+1],x=pr.filter(r=>r.p>=lo&&r.p<hi);if(!x.length)return"";return`<tr><td>${lo.toFixed(2)} to ${Math.min(hi,1).toFixed(2)}</td><td>${x.length}</td><td>${pc(x.filter(r=>r.actual==="UP").length/x.length,0)}</td><td>${pc(x.filter(r=>r.hit).length/x.length,0)}</td></tr>`}).join("")+"</table>"}
+function luck(){const k=+$("lk").value,n=+$("ln").value,p0=(+$("lp").value)/100;if(!(n>0)||k<0||k>n||!(p0>0&&p0<1)){$("luck").innerHTML='<p class="err">Enter a total above zero and correct predictions between 0 and the total.</p>';return}
+const w=wilson(k,n),z=(k-n*p0)/Math.sqrt(n*p0*(1-p0)),pv=2*(1-cdf(Math.abs(z)));
+const need=p1=>Math.ceil(((1.96*Math.sqrt(p0*(1-p0))+0.8416*Math.sqrt(p1*(1-p1)))/(p1-p0))**2);
+const verdict=pv<0.05?(k/n>p0?"Unlikely to be luck alone (p below 0.05).":"Significantly worse than chance."):"Could easily be luck.";
+$("luck").innerHTML=`<dl class="k"><div><dt>Hit rate</dt><dd>${pc(k/n)}<small>95% range ${pc(w[0])} to ${pc(w[1])}${rng(w[0],w[1],k/n,p0,"chance "+pc(p0,0),Math.min(.3,w[0]-.05),Math.max(.7,w[1]+.05))}</small></dd></div>
+<div><dt>Chance of a result this far from ${pc(p0,0)} by luck</dt><dd>${pv<0.001?"<0.001":pv.toFixed(3)}<small>two-sided p-value, z = ${z.toFixed(2)}</small></dd></div></dl>
+<div class="out">${verdict}</div>
+<p class="msg">To reliably (80% power) detect a true hit rate of 53%, you need about <b>${need(p0+.03).toLocaleString()}</b> independent resolved rows; for 55%, about <b>${need(p0+.05).toLocaleString()}</b>. Rows from the same day are not independent, so count days, not rows.</p>`}
+function band(){const P=+$("bp").value,v=+$("bv").value/100,h=+$("bh").value,m=+$("bm").value;
+if(!(P>0&&v>0&&h>=1&&m>0)){$("band").innerHTML='<p class="err">Enter positive numbers for every field.</p>';return}
+const hw=m*v*Math.sqrt(h);$("band").innerHTML=`<dl class="k"><div><dt>Half-width</dt><dd>±${pc(hw,2)}<small>multiplier × daily volatility × √days</small></dd></div>
+<div><dt>Lower</dt><dd>${(P*(1-hw)).toFixed(2)}</dd></div><div><dt>Upper</dt><dd>${(P*(1+hw)).toFixed(2)}</dd></div></dl>
+<p class="msg">An 80% band means the price should land outside it about one time in five. A research aid, not advice.</p>`}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id===b.dataset.t))});
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>parse(r.result);r.readAsText(f)};
+$("load").onclick=()=>{const t=$("paste").value.trim();if(t)parse(t);else $("status").textContent="Choose a file or paste JSON first."};
+["fSrc","fMkt","fSym","fFrom","fTo","xPre","xLate"].forEach(i=>$(i).onchange=render);
+["lk","ln","lp"].forEach(i=>$(i).oninput=luck);["bp","bv","bh","bm"].forEach(i=>$(i).oninput=band);
+luck();band();
+(function(){const btn=$("themeToggle"),root=document.documentElement;
+function sync(){const d=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);btn.textContent=d?"Light mode":"Dark mode"}
+const saved=localStorage.getItem("vitta-calc-theme");if(saved==="dark"||saved==="light")root.setAttribute("data-theme",saved);sync();
+btn.onclick=()=>{const cur=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);const next=cur?"light":"dark";root.setAttribute("data-theme",next);localStorage.setItem("vitta-calc-theme",next);sync()}})();
+</script>
+</body>
+</html>
